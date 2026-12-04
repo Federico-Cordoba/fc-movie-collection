@@ -37,18 +37,18 @@ Guardá los cambios y hacé commit. GitHub Pages publicará la actualización.
 
 El formulario no agrega películas automáticamente: las sugerencias se revisan manualmente.
 
-## Publicar en GitHub Pages
-1. Creá un repositorio público llamado `fc-movie-collection`.
-2. Subí el contenido de esta carpeta (no la carpeta contenedora).
-3. En GitHub, abrí **Settings → Pages**.
-4. En **Build and deployment**, elegí **Deploy from a branch**.
-5. Seleccioná `main` y `/ (root)`, y guardá.
-6. Esperá la publicación. La dirección será `https://TU-USUARIO.github.io/fc-movie-collection/`.
+## Publicar y actualizar el catálogo
 
-## IMDb: estado de integración
-Cada película ya tiene campos `imdbId`, `imdbRating` e `imdbVotes`, además de `cast`. Los datos iniciales de puntuación quedan vacíos para no inventar valores ni votos.
+El workflow de GitHub Actions consulta OMDb, actualiza `data/movies.json` durante la publicación y despliega el sitio estático a GitHub Pages. Se ejecuta al hacer push a `main`, semanalmente (lunes a las 09:17 UTC) y también se puede iniciar desde **Actions → Enrich catalog and deploy to GitHub Pages → Run workflow**.
 
-La API oficial de IMDb requiere acceso/licencia y autenticación mediante AWS Data Exchange. No se debe colocar una clave privada en `app.js` ni en ningún archivo público. Para automatizar ratings y reparto, se recomienda añadir más adelante una función serverless (por ejemplo, Cloudflare Worker) que consulte un proveedor autorizado y devuelva solo los datos necesarios al sitio.
+Configuración inicial:
+1. En el repositorio, abrí **Settings → Secrets and variables → Actions** y creá el secret `OMDB_API_KEY` con una clave válida de OMDb.
+2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions** como origen.
+3. Confirmá que Actions esté habilitado y ejecutá el workflow manualmente para verificar la primera publicación.
+
+La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza la solicitud, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado. Si una película no existe en OMDb o faltan su rating o póster, se conserva su dato previo y se informa en el log. El resto de los campos del catálogo se preserva.
+
+Cada película se identifica mediante `imdbId`. El actualizador completa `imdbRating`, `imdbVotes` y `poster` cuando OMDb los proporciona; no inventa datos.
 
 ## Nota
 Los datos de reparto incluidos son una selección inicial de intérpretes principales; conviene revisarlos antes de considerar el catálogo definitivo.
