@@ -628,5 +628,321 @@
     ],
     "poster": "",
     "featured": false
+  },
+  {
+    "id": "fc-030",
+    "title": "El laberinto del fauno",
+    "year": 2006,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Fantasía",
+      "Drama"
+    ],
+    "imdbId": "tt0457430",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-031",
+    "title": "El espinazo del diablo",
+    "year": 2001,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Terror",
+      "Drama"
+    ],
+    "imdbId": "tt0256009",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-032",
+    "title": "Titanes del Pacífico",
+    "year": 2013,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Ciencia ficción",
+      "Acción"
+    ],
+    "imdbId": "tt1663662",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-033",
+    "title": "Hellboy",
+    "year": 2004,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Acción",
+      "Fantasía"
+    ],
+    "imdbId": "tt0167190",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-034",
+    "title": "Hellboy II: El ejército dorado",
+    "year": 2008,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Acción",
+      "Fantasía"
+    ],
+    "imdbId": "tt0411477",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-035",
+    "title": "La cumbre escarlata",
+    "year": 2015,
+    "director": "Guillermo del Toro",
+    "genres": [
+      "Terror gótico",
+      "Romance"
+    ],
+    "imdbId": "tt2554274",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-036",
+    "title": "El resplandor",
+    "year": 1980,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Terror",
+      "Drama"
+    ],
+    "imdbId": "tt0081505",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-037",
+    "title": "2001: Odisea del espacio",
+    "year": 1968,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Ciencia ficción"
+    ],
+    "imdbId": "tt0062622",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-038",
+    "title": "La naranja mecánica",
+    "year": 1971,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Ciencia ficción",
+      "Crimen"
+    ],
+    "imdbId": "tt0066921",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-039",
+    "title": "Nacido para matar",
+    "year": 1987,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Bélico",
+      "Drama"
+    ],
+    "imdbId": "tt0093058",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-040",
+    "title": "Ojos bien cerrados",
+    "year": 1999,
+    "director": "Stanley Kubrick",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Thriller"
+    ],
+    "imdbId": "tt0120663",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-041",
+    "title": "Nueve reinas",
+    "year": 2000,
+    "director": "Fabián Bielinsky",
+    "genres": [
+      "Crimen",
+      "Suspenso"
+    ],
+    "imdbId": "tt0247586",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-042",
+    "title": "El aura",
+    "year": 2005,
+    "director": "Fabián Bielinsky",
+    "genres": [
+      "Thriller",
+      "Neo-noir"
+    ],
+    "imdbId": "tt0420509",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-043",
+    "title": "El día de la bestia",
+    "year": 1995,
+    "director": "Álex de la Iglesia",
+    "genres": [
+      "Comedia negra",
+      "Terror"
+    ],
+    "imdbId": "tt0112922",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-044",
+    "title": "La comunidad",
+    "year": 2000,
+    "director": "Álex de la Iglesia",
+    "genres": [
+      "Comedia negra",
+      "Thriller"
+    ],
+    "imdbId": "tt0255067",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-045",
+    "title": "Perfectos desconocidos",
+    "year": 2017,
+    "director": "Álex de la Iglesia",
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "imdbId": "tt6101820",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-046",
+    "title": "El bar",
+    "year": 2017,
+    "director": "Álex de la Iglesia",
+    "genres": [
+      "Thriller",
+      "Comedia negra"
+    ],
+    "imdbId": "tt5121816",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-047",
+    "title": "Balada triste de trompeta",
+    "year": 2010,
+    "director": "Álex de la Iglesia",
+    "genres": [
+      "Drama",
+      "Terror"
+    ],
+    "imdbId": "tt1572491",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-048",
+    "title": "Mi gran noche",
+    "year": 2015,
+    "director": "Álex de la Iglesia",
+    "genres": [
+      "Comedia"
+    ],
+    "imdbId": "tt4412362",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-049",
+    "title": "La sonámbula",
+    "year": 1998,
+    "director": "Fernando Spiner",
+    "genres": [],
+    "imdbId": "tt0145480",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [],
+    "poster": "",
+    "featured": false
   }
 ]
