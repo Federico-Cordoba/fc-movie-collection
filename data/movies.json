@@ -562,5 +562,71 @@
     ],
     "poster": "",
     "featured": false
+  },
+  {
+    "id": "fc-027",
+    "title": "El día de la marmota",
+    "year": 1993,
+    "director": "Harold Ramis",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance"
+    ],
+    "imdbId": "tt0107048",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Bill Murray",
+      "Andie MacDowell",
+      "Chris Elliott",
+      "Stephen Tobolowsky"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-028",
+    "title": "Día de la Independencia",
+    "year": 1996,
+    "director": "Roland Emmerich",
+    "genres": [
+      "Ciencia ficción",
+      "Acción",
+      "Aventura"
+    ],
+    "imdbId": "tt0116629",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Will Smith",
+      "Bill Pullman",
+      "Jeff Goldblum",
+      "Mary McDonnell"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-029",
+    "title": "El día después de mañana",
+    "year": 2004,
+    "director": "Roland Emmerich",
+    "genres": [
+      "Ciencia ficción",
+      "Acción",
+      "Aventura"
+    ],
+    "imdbId": "tt0319262",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Dennis Quaid",
+      "Jake Gyllenhaal",
+      "Emmy Rossum",
+      "Sela Ward"
+    ],
+    "poster": "",
+    "featured": false
   }
 ]
