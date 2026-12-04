@@ -82,7 +82,7 @@ function renderMovies() {
 function openMovie(movie) {
   const rating = movie.imdbRating
     ? `<strong>${Number(movie.imdbRating).toFixed(1)}<small>/10</small></strong><span>IMDb${movie.imdbVotes ? ` · ${Number(movie.imdbVotes).toLocaleString("es-AR")} votos` : ""}</span>`
-    : `<strong>—</strong><span>Puntuación IMDb pendiente de integración</span>`;
+    : `<strong>—</strong><span>Puntuación IMDb no disponible</span>`;
   const cast = movie.cast?.length ? movie.cast.join(" · ") : "Reparto pendiente de completar";
   const imdbUrl = movie.imdbId ? `https://www.imdb.com/title/${encodeURIComponent(movie.imdbId)}/` : "https://www.imdb.com/";
   $("#dialogContent").innerHTML = `
