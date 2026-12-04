@@ -1,0 +1,566 @@
+[
+  {
+    "id": "fc-001",
+    "title": "Reservoir Dogs",
+    "year": 1992,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Crimen",
+      "Thriller"
+    ],
+    "imdbId": "tt0105236",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Harvey Keitel",
+      "Tim Roth",
+      "Michael Madsen",
+      "Steve Buscemi"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-002",
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Crimen",
+      "Drama"
+    ],
+    "imdbId": "tt0110912",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "John Travolta",
+      "Samuel L. Jackson",
+      "Uma Thurman",
+      "Bruce Willis"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-003",
+    "title": "Jackie Brown",
+    "year": 1997,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt0119396",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Pam Grier",
+      "Samuel L. Jackson",
+      "Robert Forster",
+      "Bridget Fonda"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-004",
+    "title": "Kill Bill: Vol. 1",
+    "year": 2003,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Acción",
+      "Crimen",
+      "Thriller"
+    ],
+    "imdbId": "tt0266697",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Uma Thurman",
+      "Lucy Liu",
+      "Vivica A. Fox",
+      "David Carradine"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-005",
+    "title": "Kill Bill: Vol. 2",
+    "year": 2004,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Acción",
+      "Crimen",
+      "Thriller"
+    ],
+    "imdbId": "tt0378194",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Uma Thurman",
+      "David Carradine",
+      "Michael Madsen",
+      "Daryl Hannah"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-006",
+    "title": "Death Proof",
+    "year": 2007,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Acción",
+      "Thriller"
+    ],
+    "imdbId": "tt1028528",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Kurt Russell",
+      "Zoë Bell",
+      "Rosario Dawson",
+      "Vanessa Ferlito"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-007",
+    "title": "Inglourious Basterds",
+    "year": 2009,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Bélica",
+      "Drama",
+      "Aventura"
+    ],
+    "imdbId": "tt0361748",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Brad Pitt",
+      "Christoph Waltz",
+      "Mélanie Laurent",
+      "Diane Kruger"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-008",
+    "title": "Django Unchained",
+    "year": 2012,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Western",
+      "Drama",
+      "Acción"
+    ],
+    "imdbId": "tt1853728",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Jamie Foxx",
+      "Christoph Waltz",
+      "Leonardo DiCaprio",
+      "Kerry Washington"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-009",
+    "title": "The Hateful Eight",
+    "year": 2015,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Western",
+      "Thriller",
+      "Drama"
+    ],
+    "imdbId": "tt3460252",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Samuel L. Jackson",
+      "Kurt Russell",
+      "Jennifer Jason Leigh",
+      "Walton Goggins"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-010",
+    "title": "Once Upon a Time in Hollywood",
+    "year": 2019,
+    "director": "Quentin Tarantino",
+    "genres": [
+      "Drama",
+      "Comedia"
+    ],
+    "imdbId": "tt7131622",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Leonardo DiCaprio",
+      "Brad Pitt",
+      "Margot Robbie",
+      "Emile Hirsch"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-011",
+    "title": "Following",
+    "year": 1998,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Thriller",
+      "Crimen",
+      "Drama"
+    ],
+    "imdbId": "tt0154506",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Jeremy Theobald",
+      "Alex Haw",
+      "Lucy Russell"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-012",
+    "title": "Memento",
+    "year": 2000,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Thriller",
+      "Misterio"
+    ],
+    "imdbId": "tt0209144",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Guy Pearce",
+      "Carrie-Anne Moss",
+      "Joe Pantoliano"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-013",
+    "title": "Insomnia",
+    "year": 2002,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Thriller",
+      "Crimen",
+      "Drama"
+    ],
+    "imdbId": "tt0278504",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Al Pacino",
+      "Robin Williams",
+      "Hilary Swank"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-014",
+    "title": "Batman Begins",
+    "year": 2005,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama"
+    ],
+    "imdbId": "tt0372784",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Christian Bale",
+      "Michael Caine",
+      "Liam Neeson",
+      "Katie Holmes"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-015",
+    "title": "The Prestige",
+    "year": 2006,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Ciencia ficción"
+    ],
+    "imdbId": "tt0482571",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Christian Bale",
+      "Hugh Jackman",
+      "Scarlett Johansson",
+      "Michael Caine"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-016",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Acción",
+      "Crimen",
+      "Drama"
+    ],
+    "imdbId": "tt0468569",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Christian Bale",
+      "Heath Ledger",
+      "Aaron Eckhart",
+      "Gary Oldman"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-017",
+    "title": "Inception",
+    "year": 2010,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Ciencia ficción",
+      "Acción",
+      "Thriller"
+    ],
+    "imdbId": "tt1375666",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Leonardo DiCaprio",
+      "Joseph Gordon-Levitt",
+      "Elliot Page",
+      "Tom Hardy"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-018",
+    "title": "The Dark Knight Rises",
+    "year": 2012,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama"
+    ],
+    "imdbId": "tt1345836",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Christian Bale",
+      "Tom Hardy",
+      "Anne Hathaway",
+      "Gary Oldman"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-019",
+    "title": "Interstellar",
+    "year": 2014,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Ciencia ficción",
+      "Aventura",
+      "Drama"
+    ],
+    "imdbId": "tt0816692",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Matthew McConaughey",
+      "Anne Hathaway",
+      "Jessica Chastain",
+      "Michael Caine"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-020",
+    "title": "Dunkirk",
+    "year": 2017,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Bélica",
+      "Drama",
+      "Historia"
+    ],
+    "imdbId": "tt5013056",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Fionn Whitehead",
+      "Tom Glynn-Carney",
+      "Mark Rylance",
+      "Tom Hardy"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-021",
+    "title": "Tenet",
+    "year": 2020,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Ciencia ficción",
+      "Acción",
+      "Thriller"
+    ],
+    "imdbId": "tt6723592",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "John David Washington",
+      "Robert Pattinson",
+      "Elizabeth Debicki",
+      "Kenneth Branagh"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-022",
+    "title": "Oppenheimer",
+    "year": 2023,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Drama",
+      "Historia",
+      "Biografía"
+    ],
+    "imdbId": "tt15398776",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Cillian Murphy",
+      "Emily Blunt",
+      "Matt Damon",
+      "Robert Downey Jr."
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-023",
+    "title": "The Odyssey",
+    "year": 2026,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Aventura",
+      "Fantasía",
+      "Épica"
+    ],
+    "imdbId": "tt28703587",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Matt Damon",
+      "Tom Holland",
+      "Anne Hathaway",
+      "Zendaya"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-024",
+    "title": "Volver al futuro",
+    "year": 1985,
+    "director": "Robert Zemeckis",
+    "genres": [
+      "Ciencia ficción",
+      "Aventura",
+      "Comedia"
+    ],
+    "imdbId": "tt0088763",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Michael J. Fox",
+      "Christopher Lloyd",
+      "Lea Thompson",
+      "Crispin Glover"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-025",
+    "title": "Volver al futuro II",
+    "year": 1989,
+    "director": "Robert Zemeckis",
+    "genres": [
+      "Ciencia ficción",
+      "Aventura",
+      "Comedia"
+    ],
+    "imdbId": "tt0096874",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Michael J. Fox",
+      "Christopher Lloyd",
+      "Lea Thompson",
+      "Thomas F. Wilson"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-026",
+    "title": "Volver al futuro III",
+    "year": 1990,
+    "director": "Robert Zemeckis",
+    "genres": [
+      "Ciencia ficción",
+      "Aventura",
+      "Western"
+    ],
+    "imdbId": "tt0099088",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Michael J. Fox",
+      "Christopher Lloyd",
+      "Mary Steenburgen",
+      "Thomas F. Wilson"
+    ],
+    "poster": "",
+    "featured": false
+  }
+]
