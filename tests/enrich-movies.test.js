@@ -54,22 +54,25 @@ test("conserva los datos actuales cuando OMDb no tiene película o metadatos", a
   };
   const warnings = [];
   let call = 0;
-  const result = await updateMovies([original, original], {
+  const result = await updateMovies([original, original, original], {
     apiKey: "test-key",
     warn: message => warnings.push(message),
     fetchImpl: async () => {
       call += 1;
-      return call === 1
-        ? response({ Response: "False", Error: "Movie not found!" })
-        : response({ Response: "True", imdbRating: "N/A", imdbVotes: "N/A", Poster: "N/A" });
+      if (call === 1) return response({ Response: "False", Error: "Movie not found!" });
+      if (call === 2) {
+        return response({ Response: "True", imdbRating: "N/A", imdbVotes: "N/A", Poster: "N/A" });
+      }
+      return response({ Response: "False", Error: "Error getting data." });
     }
   });
 
-  assert.deepEqual(result.movies, [original, original]);
-  assert.equal(result.unavailableCount, 2);
-  assert.equal(warnings.length, 2);
+  assert.deepEqual(result.movies, [original, original, original]);
+  assert.equal(result.unavailableCount, 3);
+  assert.equal(warnings.length, 3);
   assert.match(warnings[0], /no encontró/);
   assert.match(warnings[1], /se conservó el valor existente/);
+  assert.match(warnings[2], /no pudo obtener datos.*se conservaron los datos existentes/);
 });
 
 test("falla claramente si falta la clave o la API rechaza la consulta", async () => {

@@ -4,7 +4,7 @@ const path = require("node:path");
 const OMDB_API_URL = "https://www.omdbapi.com/";
 
 function isUnavailableMovieError(message) {
-  return /movie not found|incorrect imdb id/i.test(message);
+  return /movie not found|incorrect imdb id|^error getting data\.?$/i.test(message.trim());
 }
 
 function parseRating(value) {
@@ -65,7 +65,10 @@ async function updateMovies(movies, { apiKey, fetchImpl = fetch, warn = console.
     if (result.Response === "False") {
       const message = typeof result.Error === "string" ? result.Error : "Error no especificado";
       if (isUnavailableMovieError(message)) {
-        warn(`OMDb no encontró ${movie.imdbId} (${movie.title || "sin título"}): ${message}`);
+        const explanation = /^error getting data\.?$/i.test(message.trim())
+          ? "no pudo obtener datos"
+          : "no encontró la película";
+        warn(`OMDb ${explanation} ${movie.imdbId} (${movie.title || "sin título"}): ${message}; se conservaron los datos existentes.`);
         unavailableCount += 1;
         updatedMovies.push(movie);
         continue;

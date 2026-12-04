@@ -46,7 +46,7 @@ Configuración inicial:
 2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions** como origen.
 3. Confirmá que Actions esté habilitado y ejecutá el workflow manualmente para verificar la primera publicación.
 
-La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza la solicitud, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado. Si una película no existe en OMDb o faltan su rating o póster, se conserva su dato previo y se informa en el log. El resto de los campos del catálogo se preserva.
+La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza la solicitud, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado. Si OMDb no encuentra una película, no puede obtener sus datos, o faltan su rating o póster, se conserva el dato previo y se informa en el log. El resto de los campos del catálogo se preserva.
 
 Cada película se identifica mediante `imdbId`. El actualizador completa `imdbRating`, `imdbVotes` y `poster` cuando OMDb los proporciona; no inventa datos.
 
