@@ -85,14 +85,35 @@ function openMovie(movie) {
     : `<strong>—</strong><span>Puntuación IMDb no disponible</span>`;
   const cast = movie.cast?.length ? movie.cast.join(" · ") : "Reparto pendiente de completar";
   const imdbUrl = movie.imdbId ? `https://www.imdb.com/title/${encodeURIComponent(movie.imdbId)}/` : "https://www.imdb.com/";
+  const posterUrl = typeof movie.poster === "string" && /^https?:\/\//i.test(movie.poster.trim())
+    ? movie.poster.trim()
+    : "";
+  const posterLabel = posterUrl ? `Póster de ${movie.title}` : `Póster no disponible para ${movie.title}`;
+  const initials = movie.title.split(/\s+/).slice(0, 3).map(word => word[0]).join("");
   $("#dialogContent").innerHTML = `
-    <div class="eyebrow">FC MOVIE COLLECTION</div>
-    <h2 class="dialog-title">${escapeHTML(movie.title)}</h2>
-    <div class="dialog-sub">${movie.year} · ${escapeHTML(movie.director)}</div>
-    <div class="detail-tags">${(movie.genres || []).map(g=>`<span>${escapeHTML(g)}</span>`).join("")}</div>
-    <div class="detail-rating">${rating}</div>
-    <div class="detail-block"><h4>REPARTO PRINCIPAL</h4><p>${escapeHTML(cast)}</p></div>
-    <a class="imdb-link" href="${imdbUrl}" target="_blank" rel="noopener noreferrer">Ver ficha en IMDb ↗</a>`;
+    <div class="movie-detail">
+      <div class="dialog-poster" role="img" aria-label="${escapeHTML(posterLabel)}">
+        ${posterUrl ? `<img src="${escapeHTML(posterUrl)}" alt="" aria-hidden="true">` : ""}
+        <span class="dialog-poster-initials" aria-hidden="true">${escapeHTML(initials)}</span>
+        <span class="dialog-poster-year" aria-hidden="true">${movie.year}</span>
+      </div>
+      <div class="dialog-details">
+        <div class="eyebrow">FC MOVIE COLLECTION</div>
+        <h2 class="dialog-title">${escapeHTML(movie.title)}</h2>
+        <div class="dialog-sub">${movie.year} · ${escapeHTML(movie.director)}</div>
+        <div class="detail-tags">${(movie.genres || []).map(g=>`<span>${escapeHTML(g)}</span>`).join("")}</div>
+        <div class="detail-rating">${rating}</div>
+        <div class="detail-block"><h4>REPARTO PRINCIPAL</h4><p>${escapeHTML(cast)}</p></div>
+        <a class="imdb-link" href="${imdbUrl}" target="_blank" rel="noopener noreferrer">Ver ficha en IMDb ↗</a>
+      </div>
+    </div>`;
+  const posterImage = $("#dialogContent .dialog-poster img");
+  if (posterImage) {
+    posterImage.addEventListener("error", () => {
+      posterImage.remove();
+      posterImage.parentElement.setAttribute("aria-label", `Póster no disponible para ${movie.title}`);
+    }, { once: true });
+  }
   $("#movieDialog").showModal();
 }
 
