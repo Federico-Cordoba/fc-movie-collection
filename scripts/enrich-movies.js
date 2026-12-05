@@ -1,8 +1,14 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
+const { Readable } = require("node:stream");
+const readline = require("node:readline");
+const zlib = require("node:zlib");
 
 const OMDB_API_URL = "https://www.omdbapi.com/";
+const IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz";
+const TMDB_API_BASE_URL = "https://api.themoviedb.org/3/find/";
+const TMDB_POSTER_BASE_URL = "https://image.tmdb.org/t/p/w500";
 const CATALOG_RELATIVE_PATH = "data/movies.json";
 const CACHE_RELATIVE_PATH = "scripts/omdb-cache.json";
 const DEFAULT_UNAVAILABLE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -214,11 +220,96 @@ async function fetchOmdbMovie({ imdbId, movieTitle, apiKey, fetchImpl }) {
   };
 }
 
+async function fetchImdbRatingsMap(neededIds, { fetchImpl = fetch, url = IMDB_RATINGS_URL } = {}) {
+  if (!neededIds || neededIds.size === 0) return new Map();
+  const response = await fetchImpl(url);
+  if (!response.ok || !response.body) {
+    throw new Error(`IMDb dataset respondió HTTP ${response.status}.`);
+  }
+
+  const ratings = new Map();
+  const bodyStream = typeof response.body.pipe === "function"
+    ? response.body
+    : Readable.fromWeb(response.body);
+  const gunzip = zlib.createGunzip();
+  const nodeStream = bodyStream.pipe(gunzip);
+  const rl = readline.createInterface({ input: nodeStream, crlfDelay: Infinity });
+
+  try {
+    for await (const line of rl) {
+      const tab1 = line.indexOf("\t");
+      if (tab1 <= 0) continue;
+      const tconst = line.slice(0, tab1);
+      if (!neededIds.has(tconst)) continue;
+      const tab2 = line.indexOf("\t", tab1 + 1);
+      if (tab2 <= tab1) continue;
+      const imdbRating = parseRating(line.slice(tab1 + 1, tab2));
+      const imdbVotes = parseVotes(line.slice(tab2 + 1));
+      if (imdbRating !== null || imdbVotes !== null) {
+        ratings.set(tconst, { imdbRating, imdbVotes });
+      }
+      if (ratings.size === neededIds.size) {
+        break;
+      }
+    }
+  } finally {
+    rl.close();
+    nodeStream.destroy();
+  }
+
+  return ratings;
+}
+
+async function fetchTmdbMovie({ imdbId, apiKey, fetchImpl }) {
+  const trimmedKey = apiKey.trim();
+  const url = new URL(`${TMDB_API_BASE_URL}${encodeURIComponent(imdbId)}`);
+  url.searchParams.set("external_source", "imdb_id");
+  const headers = {};
+  if (trimmedKey.length > 40 || trimmedKey.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${trimmedKey}`;
+  } else {
+    url.searchParams.set("api_key", trimmedKey);
+  }
+
+  const response = await fetchImpl(url, { headers });
+  if (!response.ok) {
+    throw new Error(`TMDb respondió HTTP ${response.status} para ${imdbId}.`);
+  }
+
+  const result = await response.json();
+  if (!isPlainObject(result)) {
+    throw new Error(`TMDb devolvió una respuesta inválida para ${imdbId}.`);
+  }
+
+  const match =
+    (Array.isArray(result.movie_results) && result.movie_results[0]) ||
+    (Array.isArray(result.tv_results) && result.tv_results[0]) ||
+    null;
+  if (!isPlainObject(match)) {
+    return { imdbRating: null, imdbVotes: null, poster: null };
+  }
+
+  const poster =
+    typeof match.poster_path === "string" && match.poster_path.startsWith("/")
+      ? parsePoster(`${TMDB_POSTER_BASE_URL}${match.poster_path}`)
+      : null;
+
+  return {
+    imdbRating: parseRating(match.vote_average),
+    imdbVotes: parseVotes(match.vote_count),
+    poster
+  };
+}
+
 async function updateMovies(
   movies,
   {
     previousMovies,
     apiKey,
+    tmdbApiKey = "",
+    enableImdbFallback = false,
+    imdbRatingsUrl = IMDB_RATINGS_URL,
+    loadImdbRatingsImpl = fetchImdbRatingsMap,
     fetchImpl = fetch,
     warn = console.warn,
     cache = {},
@@ -384,41 +475,138 @@ async function updateMovies(
     };
   }
 
-  if (typeof apiKey !== "string" || !apiKey.trim()) {
+  const hasOmdbKey = typeof apiKey === "string" && Boolean(apiKey.trim());
+  const hasTmdbKey = typeof tmdbApiKey === "string" && Boolean(tmdbApiKey.trim());
+  if (!hasOmdbKey && !enableImdbFallback && !hasTmdbKey) {
     throw new Error("Falta el secreto OMDB_API_KEY en la configuración de GitHub Actions.");
   }
   if (typeof fetchImpl !== "function") throw new TypeError("No hay una función fetch disponible.");
 
   let requestCount = 0;
+  let fallbackCount = 0;
+  let imdbRatingsPromise = null;
+  const neededIdsSet = new Set(idsToFetch);
+
+  const getImdbRatingsMap = async () => {
+    if (!imdbRatingsPromise) {
+      imdbRatingsPromise = loadImdbRatingsImpl(neededIdsSet, { fetchImpl, url: imdbRatingsUrl });
+    }
+    return imdbRatingsPromise;
+  };
+
   try {
     for (let i = 0; i < limit; i += 1) {
       const imdbId = idsToFetch[i];
       const indices = indicesByImdbId.get(imdbId);
       const movie = movies[indices[0]];
+      const metadata = { imdbRating: null, imdbVotes: null, poster: null };
+      let omdbUnavailableMessage = null;
+      let primaryError = null;
 
-      requestCount += 1;
-      const omdbResult = await fetchOmdbMovie({
-        imdbId,
-        movieTitle: movie.title,
-        apiKey,
-        fetchImpl
-      });
+      if (hasOmdbKey) {
+        requestCount += 1;
+        try {
+          const omdbResult = await fetchOmdbMovie({
+            imdbId,
+            movieTitle: movie.title,
+            apiKey,
+            fetchImpl
+          });
+          if (omdbResult.unavailable) {
+            omdbUnavailableMessage = omdbResult.message;
+          } else {
+            metadata.imdbRating = omdbResult.metadata.imdbRating;
+            metadata.imdbVotes = omdbResult.metadata.imdbVotes;
+            metadata.poster = omdbResult.metadata.poster;
+          }
+        } catch (error) {
+          primaryError = error;
+        }
+      }
+
+      let usedFallback = false;
+      if (enableImdbFallback && (metadata.imdbRating === null || metadata.imdbVotes === null)) {
+        try {
+          const imdbRatingsMap = await getImdbRatingsMap();
+          const imdbEntry = imdbRatingsMap.get(imdbId);
+          if (imdbEntry) {
+            if (metadata.imdbRating === null && imdbEntry.imdbRating !== null) {
+              metadata.imdbRating = imdbEntry.imdbRating;
+              usedFallback = true;
+            }
+            if (metadata.imdbVotes === null && imdbEntry.imdbVotes !== null) {
+              metadata.imdbVotes = imdbEntry.imdbVotes;
+              usedFallback = true;
+            }
+          }
+        } catch (error) {
+          warn(`No se pudo consultar el dataset de IMDb (${error.message}).`);
+        }
+      }
+
+      if (hasTmdbKey && (metadata.poster === null || metadata.imdbRating === null)) {
+        try {
+          const tmdbResult = await fetchTmdbMovie({ imdbId, apiKey: tmdbApiKey, fetchImpl });
+          if (metadata.poster === null && tmdbResult.poster !== null) {
+            metadata.poster = tmdbResult.poster;
+            usedFallback = true;
+          }
+          if (metadata.imdbRating === null && tmdbResult.imdbRating !== null) {
+            metadata.imdbRating = tmdbResult.imdbRating;
+            usedFallback = true;
+          }
+          if (metadata.imdbVotes === null && tmdbResult.imdbVotes !== null) {
+            metadata.imdbVotes = tmdbResult.imdbVotes;
+            usedFallback = true;
+          }
+        } catch (error) {
+          warn(`TMDb no pudo obtener datos para ${imdbId} (${error.message}).`);
+        }
+      }
+
+      if (primaryError && !usedFallback) {
+        throw primaryError;
+      }
+
+      if (primaryError && usedFallback) {
+        warn(`OMDb falló para ${imdbId} (${primaryError.message}); se completó con respaldo secundario.`);
+      }
+      if (usedFallback) {
+        fallbackCount += 1;
+      }
+
       const checkedAt = new Date(nowMs).toISOString();
-
-      if (omdbResult.unavailable) {
-        const explanation = /^error getting data\.?$/i.test(omdbResult.message.trim())
-          ? "no pudo obtener datos"
-          : "no encontró la película";
-        warn(
-          `OMDb ${explanation} ${imdbId} (${movie.title || "sin título"}): ${omdbResult.message}; se conservaron los datos existentes.`
-        );
+      if (metadata.imdbRating === null && metadata.imdbVotes === null && metadata.poster === null) {
+        if (omdbUnavailableMessage) {
+          const explanation = /^error getting data\.?$/i.test(omdbUnavailableMessage.trim())
+            ? "no pudo obtener datos"
+            : "no encontró la película";
+          warn(
+            `OMDb ${explanation} ${imdbId} (${movie.title || "sin título"}): ${omdbUnavailableMessage}; se conservaron los datos existentes.`
+          );
+        } else if (!primaryError && hasOmdbKey) {
+          applyMetadataToGroup({
+            movies,
+            updatedMovies,
+            indices,
+            metadata,
+            warn,
+            imdbId,
+            emitMissingWarning: true
+          });
+        } else {
+          warn(`Ninguna fuente devolvió datos para ${imdbId} (${movie.title || "sin título"}); se conservaron los datos existentes.`);
+        }
         unavailableCount += indices.length;
-        nextCache[imdbId] = { unavailable: true, error: omdbResult.message, checkedAt };
+        nextCache[imdbId] = {
+          unavailable: true,
+          ...(omdbUnavailableMessage ? { error: omdbUnavailableMessage } : {}),
+          checkedAt
+        };
         cacheChanged = true;
         continue;
       }
 
-      const { metadata } = omdbResult;
       const isIncomplete = applyMetadataToGroup({
         movies,
         updatedMovies,
@@ -431,15 +619,11 @@ async function updateMovies(
       if (isIncomplete) unavailableCount += indices.length;
       else enrichedCount += indices.length;
 
-      if (metadata.imdbRating === null && metadata.imdbVotes === null && metadata.poster === null) {
-        nextCache[imdbId] = { unavailable: true, checkedAt };
-      } else {
-        nextCache[imdbId] = {
-          ...metadata,
-          ...(isIncomplete ? { partial: true } : {}),
-          checkedAt
-        };
-      }
+      nextCache[imdbId] = {
+        ...metadata,
+        ...(isIncomplete ? { partial: true } : {}),
+        checkedAt
+      };
       cacheChanged = true;
     }
   } catch (error) {
@@ -458,6 +642,7 @@ async function updateMovies(
     enrichedCount,
     unavailableCount,
     requestCount,
+    fallbackCount,
     cacheHitCount,
     skippedCompleteCount,
     deferredCount,
@@ -479,6 +664,8 @@ async function main() {
     result = await updateMovies(movies, {
       previousMovies: cli.includeExisting ? null : loadPreviousMovies(),
       apiKey: process.env.OMDB_API_KEY,
+      tmdbApiKey: process.env.TMDB_API_KEY,
+      enableImdbFallback: true,
       cache: initialCache,
       skipComplete: true,
       includeExisting: cli.includeExisting,
@@ -498,9 +685,10 @@ async function main() {
     writeJsonAtomic(cachePath, result.cache);
   }
 
+  const fallbackSummary = result.fallbackCount > 0 ? `; ${result.fallbackCount} con respaldo secundario` : "";
   const deferredSummary = result.deferredCount > 0 ? `; ${result.deferredCount} pendientes por límite` : "";
   console.log(
-    `Catálogo actualizado: ${result.requestCount} consultas OMDb; ${result.cacheHitCount} desde caché; ${result.skippedCompleteCount} ya completas; ${result.enrichedCount} enriquecidas; ${result.unavailableCount} sin datos nuevos${deferredSummary}.`
+    `Catálogo actualizado: ${result.requestCount} consultas OMDb${fallbackSummary}; ${result.cacheHitCount} desde caché; ${result.skippedCompleteCount} ya completas; ${result.enrichedCount} enriquecidas; ${result.unavailableCount} sin datos nuevos${deferredSummary}.`
   );
 }
 
@@ -512,6 +700,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  fetchImdbRatingsMap,
+  fetchTmdbMovie,
   isValidImdbId,
   loadCache,
   loadPreviousMovies,

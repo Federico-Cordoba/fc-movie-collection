@@ -2,8 +2,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const { Readable } = require("node:stream");
 const test = require("node:test");
+const zlib = require("node:zlib");
 const {
+  fetchImdbRatingsMap,
   isValidImdbId,
   loadCache,
   loadPreviousMovies,
@@ -548,4 +551,140 @@ test("parseCliOptions y caché en disco funcionan correctamente", () => {
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("no llama a fuentes secundarias cuando OMDb devuelve todos los datos", async () => {
+  const calledUrls = [];
+  let imdbCalls = 0;
+
+  const result = await updateMovies(
+    [{ id: "1", imdbId: "tt1234567", imdbRating: null, imdbVotes: null, poster: "" }],
+    {
+      previousMovies: [],
+      apiKey: "omdb-key",
+      tmdbApiKey: "tmdb-key",
+      enableImdbFallback: true,
+      loadImdbRatingsImpl: async () => {
+        imdbCalls += 1;
+        return new Map();
+      },
+      fetchImpl: async url => {
+        calledUrls.push(String(url));
+        return response({
+          Response: "True",
+          imdbRating: "8.4",
+          imdbVotes: "25,000",
+          Poster: "https://example.com/omdb.jpg"
+        });
+      }
+    }
+  );
+
+  assert.equal(calledUrls.length, 1);
+  assert.match(calledUrls[0], /omdbapi\.com/);
+  assert.equal(imdbCalls, 0);
+  assert.equal(result.fallbackCount, 0);
+});
+
+test("si OMDb devuelve rating y votos pero sin póster, salta IMDb y pide solo el póster a TMDb", async () => {
+  const calledUrls = [];
+  let imdbCalls = 0;
+
+  const result = await updateMovies(
+    [{ id: "1", imdbId: "tt1234567", imdbRating: null, imdbVotes: null, poster: "" }],
+    {
+      previousMovies: [],
+      apiKey: "omdb-key",
+      tmdbApiKey: "tmdb-key",
+      enableImdbFallback: true,
+      loadImdbRatingsImpl: async () => {
+        imdbCalls += 1;
+        return new Map();
+      },
+      fetchImpl: async url => {
+        const href = String(url);
+        calledUrls.push(href);
+        if (href.includes("omdbapi.com")) {
+          return response({
+            Response: "True",
+            imdbRating: "8.4",
+            imdbVotes: "25,000",
+            Poster: "N/A"
+          });
+        }
+        return response({
+          movie_results: [{ poster_path: "/tmdb-poster.jpg", vote_average: 7.1, vote_count: 100 }]
+        });
+      }
+    }
+  );
+
+  assert.equal(imdbCalls, 0);
+  assert.equal(calledUrls.length, 2);
+  assert.match(calledUrls[1], /api\.themoviedb\.org/);
+  assert.equal(result.fallbackCount, 1);
+  assert.equal(result.movies[0].imdbRating, 8.4);
+  assert.equal(result.movies[0].imdbVotes, 25000);
+  assert.equal(result.movies[0].poster, "https://image.tmdb.org/t/p/w500/tmdb-poster.jpg");
+});
+
+test("en cascada: si OMDb falla, usa dataset de IMDb para rating/votos y TMDb para póster", async () => {
+  const warnings = [];
+  const calledUrls = [];
+  let imdbCalls = 0;
+
+  const result = await updateMovies(
+    [{ id: "1", title: "Peli", imdbId: "tt1234567", imdbRating: null, imdbVotes: null, poster: "" }],
+    {
+      previousMovies: [],
+      apiKey: "omdb-key",
+      tmdbApiKey: "tmdb-key",
+      enableImdbFallback: true,
+      warn: message => warnings.push(message),
+      loadImdbRatingsImpl: async needed => {
+        imdbCalls += 1;
+        assert.equal(needed.has("tt1234567"), true);
+        return new Map([["tt1234567", { imdbRating: 8.8, imdbVotes: 99000 }]]);
+      },
+      fetchImpl: async url => {
+        const href = String(url);
+        calledUrls.push(href);
+        if (href.includes("omdbapi.com")) {
+          return response({ Response: "False", Error: "Request limit reached!" });
+        }
+        return response({
+          movie_results: [{ poster_path: "/fallback.jpg", vote_average: 6.5, vote_count: 50 }]
+        });
+      }
+    }
+  );
+
+  assert.equal(imdbCalls, 1);
+  assert.equal(calledUrls.length, 2);
+  assert.equal(result.fallbackCount, 1);
+  assert.equal(result.movies[0].imdbRating, 8.8);
+  assert.equal(result.movies[0].imdbVotes, 99000);
+  assert.equal(result.movies[0].poster, "https://image.tmdb.org/t/p/w500/fallback.jpg");
+  assert.match(warnings[0], /respaldo secundario/);
+});
+
+test("fetchImdbRatingsMap lee TSV comprimido con gzip y extrae solo los IDs solicitados", async () => {
+  const tsv = [
+    "tconst\taverageRating\tnumVotes",
+    "tt0000001\t5.7\t2100",
+    "tt1234567\t8.6\t123456",
+    "tt9999999\t9.1\t500"
+  ].join("\n");
+  const gzipped = zlib.gzipSync(Buffer.from(tsv, "utf8"));
+
+  const ratings = await fetchImdbRatingsMap(new Set(["tt1234567"]), {
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      body: Readable.from([gzipped])
+    })
+  });
+
+  assert.equal(ratings.size, 1);
+  assert.deepEqual(ratings.get("tt1234567"), { imdbRating: 8.6, imdbVotes: 123456 });
 });

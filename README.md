@@ -49,8 +49,14 @@ OMDB_API_KEY="tu_clave" node scripts/enrich-movies.js --missing --max-requests 1
 
 Configuración inicial:
 1. En el repositorio, abrí **Settings → Secrets and variables → Actions** y creá el secret `OMDB_API_KEY` con una clave válida de OMDb.
-2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions** como origen.
-3. Confirmá que Actions esté habilitado y ejecutá el workflow manualmente para verificar la primera publicación.
+2. *(Opcional)* Si querés un respaldo secundario para pósters (y métricas cuando fallen las fuentes anteriores), creá también el secret `TMDB_API_KEY` (clave v3 o token de lectura de TMDb).
+3. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions** como origen.
+4. Confirmá que Actions esté habilitado y ejecutá el workflow manualmente para verificar la primera publicación.
+
+El enriquecimiento funciona **en cascada** (cada fuente se consulta solo si la anterior falla o deja campos vacíos):
+1. **OMDb** (`OMDB_API_KEY`): fuente principal para `imdbRating`, `imdbVotes` y `poster`.
+2. **Dataset oficial de IMDb** (`title.ratings.tsv.gz`, gratuito y sin API key): se descarga bajo demanda solo si OMDb falla o no devuelve `imdbRating`/`imdbVotes`.
+3. **TMDb** (`TMDB_API_KEY`, opcional): se consulta solo si todavía falta `poster` (o `imdbRating`).
 
 La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza una consulta de un ID nuevo, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado, aunque el script guarda en `scripts/omdb-cache.json` las respuestas ya obtenidas para no volver a gastar esos tokens al reintentar. Si OMDb no encuentra una película, no puede obtener sus datos, o faltan su rating o póster, se conserva el dato previo, se informa en el log y el resultado queda cacheado temporalmente (30 días para errores de disponibilidad) para evitar reconsultas innecesarias. Los datos enriquecidos se guardan en `data/movies.json` (y `scripts/omdb-cache.json`) mediante un commit del bot; ese commit no vuelve a disparar el workflow. El resto de los campos del catálogo se preserva.
 

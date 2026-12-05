@@ -4,10 +4,11 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-function loadApp(savedTheme) {
+function loadApp(savedTheme, savedLang) {
   const elements = new Map();
   const themePreferences = new Map();
   if (savedTheme) themePreferences.set("fc-movie-collection-theme", savedTheme);
+  if (savedLang) themePreferences.set("fc-movie-collection-lang", savedLang);
   const posterImage = {
     addEventListener(type, callback) {
       this.listeners[type] = callback;
@@ -131,4 +132,39 @@ test("el tema claro guardado se aplica al iniciar", () => {
 
   assert.equal(context.document.documentElement.dataset.theme, "light");
   assert.equal(elements.get("#themeToggle").attributes["aria-pressed"], "true");
+});
+
+test("el idioma español es el predeterminado y el botón alterna a inglés guardando la preferencia", () => {
+  const { context, elements, themePreferences } = loadApp();
+  const langToggle = elements.get("#langToggle");
+  const themeLabel = elements.get("#themeToggle .theme-toggle-label");
+
+  assert.equal(context.document.documentElement.lang, "es");
+  assert.equal(themeLabel.textContent, "Tema claro");
+
+  langToggle.listeners.click();
+
+  assert.equal(context.document.documentElement.lang, "en");
+  assert.equal(themePreferences.get("fc-movie-collection-lang"), "en");
+  assert.equal(themeLabel.textContent, "Light theme");
+
+  context.openMovie(movie);
+  const markup = elements.get("#dialogContent").innerHTML;
+  assert.match(markup, /MAIN CAST/);
+  assert.match(markup, /View on IMDb/);
+  assert.match(markup, /IMDb rating unavailable/);
+  assert.match(markup, /Cast pending/);
+
+  langToggle.listeners.click();
+
+  assert.equal(context.document.documentElement.lang, "es");
+  assert.equal(themePreferences.get("fc-movie-collection-lang"), "es");
+  assert.equal(themeLabel.textContent, "Tema claro");
+});
+
+test("el idioma inglés guardado se aplica al iniciar", () => {
+  const { context, elements } = loadApp(undefined, "en");
+
+  assert.equal(context.document.documentElement.lang, "en");
+  assert.equal(elements.get("#themeToggle .theme-toggle-label").textContent, "Light theme");
 });

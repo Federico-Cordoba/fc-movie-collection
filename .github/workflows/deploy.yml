@@ -46,6 +46,7 @@ jobs:
         run: node scripts/enrich-movies.js
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           ENRICH_MISSING: ${{ inputs.enrich_missing || 'false' }}
           OMDB_MAX_REQUESTS: ${{ inputs.max_requests || '' }}
