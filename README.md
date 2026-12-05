@@ -4,8 +4,8 @@ Catálogo personal de películas imperdibles. Sitio estático pensado para GitHu
 
 ## Estructura
 - `index.html`: estructura de la web.
-- `css/styles.css`: diseño responsive.
-- `js/app.js`: filtros, ordenamiento, fichas y formulario.
+- `css/styles.css` y `css/themes.css`: diseño responsive y paletas oscura/clara.
+- `js/app.js`: selector de tema con preferencia local, filtros, ordenamiento, fichas y formulario.
 - `data/movies.json`: catálogo editable.
 
 ## Editar la colección
