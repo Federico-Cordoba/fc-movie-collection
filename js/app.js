@@ -10,6 +10,37 @@ const searchInput = $("#searchInput");
 const genreFilter = $("#genreFilter");
 const directorFilter = $("#directorFilter");
 const sortSelect = $("#sortSelect");
+const themeToggle = $("#themeToggle");
+const THEME_STORAGE_KEY = "fc-movie-collection-theme";
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = isLight ? "light" : "dark";
+  $('meta[name="theme-color"]').content = isLight ? "#f7f6f2" : "#101114";
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeToggle.querySelector(".theme-toggle-label").textContent = `Tema ${isLight ? "oscuro" : "claro"}`;
+  themeToggle.querySelector(".theme-toggle-icon").textContent = isLight ? "☾" : "☀";
+}
+
+function loadThemePreference() {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch (error) {
+    console.warn("No se pudo leer la preferencia de tema; se usará el tema oscuro.", error);
+    return "dark";
+  }
+}
+
+applyTheme(loadThemePreference());
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(theme);
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch (error) {
+    console.warn("No se pudo guardar la preferencia de tema.", error);
+  }
+});
 
 async function loadMovies() {
   try {

@@ -4,8 +4,10 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-function loadApp() {
+function loadApp(savedTheme) {
   const elements = new Map();
+  const themePreferences = new Map();
+  if (savedTheme) themePreferences.set("fc-movie-collection-theme", savedTheme);
   const posterImage = {
     addEventListener(type, callback) {
       this.listeners[type] = callback;
@@ -21,25 +23,40 @@ function loadApp() {
       this.removed = true;
     }
   };
+  const createElement = selector => ({
+    addEventListener(type, callback) {
+      this.listeners[type] = callback;
+    },
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    },
+    querySelector(childSelector) {
+      return getElement(`${selector} ${childSelector}`);
+    },
+    classList: { toggle() {} },
+    close() {},
+    showModal() { this.opened = true; },
+    listeners: {},
+    attributes: {},
+    value: selector === "#sortSelect" ? "year-desc" : "",
+    innerHTML: "",
+    textContent: ""
+  });
   const getElement = selector => {
     if (selector === "#dialogContent .dialog-poster img") {
       return elements.get("#dialogContent").innerHTML.includes("<img ") ? posterImage : null;
     }
     if (!elements.has(selector)) {
-      elements.set(selector, {
-        addEventListener() {},
-        classList: { toggle() {} },
-        close() {},
-        showModal() { this.opened = true; },
-        value: selector === "#sortSelect" ? "year-desc" : "",
-        innerHTML: "",
-        textContent: ""
-      });
+      elements.set(selector, createElement(selector));
     }
     return elements.get(selector);
   };
   const context = {
-    document: { querySelector: getElement },
+    document: { querySelector: getElement, documentElement: { dataset: {} } },
+    localStorage: {
+      getItem(key) { return themePreferences.get(key) ?? null; },
+      setItem(key, value) { themePreferences.set(key, value); }
+    },
     fetch: async () => ({ ok: true, json: async () => [] }),
     console
   };
@@ -49,7 +66,7 @@ function loadApp() {
     context,
     { filename: "js/app.js" }
   );
-  return { context, elements, posterImage };
+  return { context, elements, posterImage, themePreferences };
 }
 
 const movie = {
@@ -87,4 +104,31 @@ test("la ficha presenta un fallback etiquetado cuando el catálogo no tiene pós
   assert.doesNotMatch(markup, /<img /);
   assert.match(markup, /aria-label="Póster no disponible para La Odisea"/);
   assert.match(markup, /<span class="dialog-poster-initials" aria-hidden="true">LO<\/span>/);
+});
+
+test("el tema oscuro es el predeterminado y el cambio guarda la preferencia", () => {
+  const { context, elements, themePreferences } = loadApp();
+  const toggle = elements.get("#themeToggle");
+
+  assert.equal(context.document.documentElement.dataset.theme, "dark");
+  assert.equal(toggle.attributes["aria-pressed"], "false");
+
+  toggle.listeners.click();
+
+  assert.equal(context.document.documentElement.dataset.theme, "light");
+  assert.equal(toggle.attributes["aria-pressed"], "true");
+  assert.equal(themePreferences.get("fc-movie-collection-theme"), "light");
+
+  toggle.listeners.click();
+
+  assert.equal(context.document.documentElement.dataset.theme, "dark");
+  assert.equal(toggle.attributes["aria-pressed"], "false");
+  assert.equal(themePreferences.get("fc-movie-collection-theme"), "dark");
+});
+
+test("el tema claro guardado se aplica al iniciar", () => {
+  const { context, elements } = loadApp("light");
+
+  assert.equal(context.document.documentElement.dataset.theme, "light");
+  assert.equal(elements.get("#themeToggle").attributes["aria-pressed"], "true");
 });
