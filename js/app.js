@@ -1,6 +1,6 @@
 const CONFIG = {
   // Crear un formulario en Formspree y reemplazar este valor por su endpoint real.
-  formspreeEndpoint: "https://formspree.io/f/REEMPLAZAR_ID"
+  formspreeEndpoint: "https://formspree.io/f/maejwryv"
 };
 
 let movies = [];
@@ -115,23 +115,24 @@ $("#movieDialog").addEventListener("click", event => { if (event.target === $("#
 
 $("#suggestionForm").addEventListener("submit", async event => {
   event.preventDefault();
+  const form = event.currentTarget;
   const feedback = $("#formFeedback");
   if (CONFIG.formspreeEndpoint.includes("REEMPLAZAR_ID")) {
     feedback.textContent = "Formulario diseñado. Para recibir sugerencias, configurá Formspree y pegá tu endpoint en js/app.js.";
     feedback.classList.add("warning");
     return;
   }
-  const button = event.currentTarget.querySelector("button");
+  const button = form.querySelector("button");
   button.disabled = true;
   feedback.textContent = "Enviando sugerencia...";
   try {
     const response = await fetch(CONFIG.formspreeEndpoint, {
       method: "POST",
-      body: new FormData(event.currentTarget),
+      body: new FormData(form),
       headers: { Accept: "application/json" }
     });
     if (!response.ok) throw new Error("No se pudo enviar el formulario.");
-    event.currentTarget.reset();
+    form.reset();
     feedback.textContent = "¡Gracias! Recibimos tu sugerencia. La revisaremos antes de incorporarla.";
   } catch (error) {
     feedback.textContent = "No pudimos enviar la sugerencia. Intentá nuevamente más tarde.";
