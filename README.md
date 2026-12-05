@@ -39,14 +39,14 @@ El formulario no agrega películas automáticamente: las sugerencias se revisan 
 
 ## Publicar y actualizar el catálogo
 
-El workflow de GitHub Actions consulta OMDb, actualiza `data/movies.json` durante la publicación y despliega el sitio estático a GitHub Pages. Se ejecuta al hacer push a `main`, semanalmente (lunes a las 09:17 UTC) y también se puede iniciar desde **Actions → Enrich catalog and deploy to GitHub Pages → Run workflow**.
+El workflow de GitHub Actions despliega el sitio estático a GitHub Pages al hacer push a `main` y también se puede iniciar desde **Actions → Enrich catalog and deploy to GitHub Pages → Run workflow**. En pushes a `main`, consulta OMDb solo para los `imdbId` que no estaban en el catálogo del commit anterior. Si falta un snapshot anterior confiable, no hace consultas y continúa con el deploy. Las ejecuciones manuales tampoco consultan OMDb.
 
 Configuración inicial:
 1. En el repositorio, abrí **Settings → Secrets and variables → Actions** y creá el secret `OMDB_API_KEY` con una clave válida de OMDb.
 2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions** como origen.
 3. Confirmá que Actions esté habilitado y ejecutá el workflow manualmente para verificar la primera publicación.
 
-La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza la solicitud, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado. Si OMDb no encuentra una película, no puede obtener sus datos, o faltan su rating o póster, se conserva el dato previo y se informa en el log. El resto de los campos del catálogo se preserva.
+La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza una consulta de un ID nuevo, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado. Si OMDb no encuentra una película, no puede obtener sus datos, o faltan su rating o póster, se conserva el dato previo y se informa en el log. Los metadatos no disponibles no se vuelven a consultar automáticamente en pushes posteriores: una vez que el `imdbId` figura en el snapshot anterior, queda excluido aunque sus campos estén vacíos. Los datos enriquecidos se guardan en `data/movies.json` mediante un commit del bot; ese commit no vuelve a disparar el workflow. El resto de los campos del catálogo se preserva.
 
 Cada película se identifica mediante `imdbId`. El actualizador completa `imdbRating`, `imdbVotes` y `poster` cuando OMDb los proporciona; no inventa datos.
 
