@@ -477,7 +477,7 @@
   },
   {
     "id": "fc-023",
-    "title": "The Odyssey",
+    "title": "La Odisea",
     "year": 2026,
     "director": "Christopher Nolan",
     "genres": [
@@ -3238,5 +3238,490 @@
         "cast": ["Song Kang-ho", "Lee Sun-kyun", "Cho Yeo-jeong", "Choi Woo-shik"],
         "poster": "",
         "featured": false
+    },
+    {
+        "id": "fc-195", "title": "Esperando la carroza", "year": 1985,
+        "director": "Alejandro Doria", "genres": [], "imdbId": "tt0089108",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-196", "title": "El ciudadano ilustre", "year": 2016,
+        "director": "Mariano Cohn y Gastón Duprat", "genres": [], "imdbId": "tt4562518",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-197", "title": "Pizza, birra, faso", "year": 1998,
+        "director": "Israel Adrián Caetano y Bruno Stagnaro", "genres": [], "imdbId": "tt0145393",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-198", "title": "Argentina, 1985", "year": 2022,
+        "director": "Santiago Mitre", "genres": [], "imdbId": "tt15301048",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-199", "title": "Pobres criaturas", "year": 2023,
+        "director": "Yorgos Lanthimos", "genres": [], "imdbId": "tt14230458",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-200", "title": "La langosta", "year": 2015,
+        "director": "Yorgos Lanthimos", "genres": [], "imdbId": "tt3464902",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-201", "title": "Magnolia", "year": 1999,
+        "director": "Paul Thomas Anderson", "genres": [], "imdbId": "tt0175880",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-202", "title": "Una batalla tras otra", "year": 2025,
+        "director": "Paul Thomas Anderson", "genres": [], "imdbId": "tt30144839",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-203", "title": "Pecadores", "year": 2025,
+        "director": "Ryan Coogler", "genres": [], "imdbId": "tt31193180",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-204", "title": "Donnie Darko", "year": 2001,
+        "director": "Richard Kelly", "genres": [], "imdbId": "tt0246578",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-205", "title": "Ex Machina", "year": 2014,
+        "director": "Alex Garland", "genres": [], "imdbId": "tt0470752",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-206", "title": "El efecto mariposa", "year": 2004,
+        "director": "Eric Bress y J. Mackye Gruber", "genres": [], "imdbId": "tt0289879",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-207", "title": "Predestinación", "year": 2014,
+        "director": "Michael Spierig y Peter Spierig", "genres": [], "imdbId": "tt2397535",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-208", "title": "Ciudad de Dios", "year": 2002,
+        "director": "Fernando Meirelles y Kátia Lund", "genres": [], "imdbId": "tt0317248",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-209", "title": "Historia americana X", "year": 1998,
+        "director": "Tony Kaye", "genres": [], "imdbId": "tt0120586",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-210", "title": "Réquiem por un sueño", "year": 2000,
+        "director": "Darren Aronofsky", "genres": [], "imdbId": "tt0180093",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-211", "title": "Whiplash: Música y obsesión", "year": 2014,
+        "director": "Damien Chazelle", "genres": [], "imdbId": "tt2582802",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-212", "title": "El proyecto Blair Witch", "year": 1999,
+        "director": "Daniel Myrick y Eduardo Sánchez", "genres": [], "imdbId": "tt0185937",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-213", "title": "¡Huye!", "year": 2017,
+        "director": "Jordan Peele", "genres": [], "imdbId": "tt5052448",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-214", "title": "El sexto sentido", "year": 1999,
+        "director": "M. Night Shyamalan", "genres": [], "imdbId": "tt0167404",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-215", "title": "Hitch: Especialista en seducción", "year": 2005,
+        "director": "Andy Tennant", "genres": [], "imdbId": "tt0386588",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-216", "title": "El código Da Vinci", "year": 2006,
+        "director": "Ron Howard", "genres": [], "imdbId": "tt0382625",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-217", "title": "Ángeles y demonios", "year": 2009,
+        "director": "Ron Howard", "genres": [], "imdbId": "tt0808151",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-218", "title": "No sos vos, soy yo", "year": 2004,
+        "director": "Juan Taratuto", "genres": [], "imdbId": "tt0378453",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-219", "title": "Un novio para mi mujer", "year": 2008,
+        "director": "Juan Taratuto", "genres": [], "imdbId": "tt1280534",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-220", "title": "El robo del siglo", "year": 2020,
+        "director": "Ariel Winograd", "genres": [], "imdbId": "tt10948718",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-221", "title": "Sin hijos", "year": 2015,
+        "director": "Ariel Winograd", "genres": [], "imdbId": "tt4400028",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-222", "title": "RoboCop: El defensor del futuro", "year": 1987,
+        "director": "Paul Verhoeven", "genres": [], "imdbId": "tt0093870",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-223", "title": "El vengador del futuro", "year": 1990,
+        "director": "Paul Verhoeven", "genres": [], "imdbId": "tt0100802",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-224", "title": "Invasión", "year": 1997,
+        "director": "Paul Verhoeven", "genres": [], "imdbId": "tt0120201",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-225", "title": "Bajos instintos", "year": 1992,
+        "director": "Paul Verhoeven", "genres": [], "imdbId": "tt0103772",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-226", "title": "El hombre sin sombra", "year": 2000,
+        "director": "Paul Verhoeven", "genres": [], "imdbId": "tt0164052",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-227", "title": "Pánico y locura en Las Vegas", "year": 1998,
+        "director": "Terry Gilliam", "genres": [], "imdbId": "tt0120669",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-228", "title": "Enemigos públicos", "year": 2009,
+        "director": "Michael Mann", "genres": [], "imdbId": "tt1152836",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-229", "title": "Colateral: Lugar y tiempo equivocado", "year": 2004,
+        "director": "Michael Mann", "genres": [], "imdbId": "tt0369339",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-230", "title": "Fuego contra fuego", "year": 1995,
+        "director": "Michael Mann", "genres": [], "imdbId": "tt0113277",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-231", "title": "El pianista", "year": 2002,
+        "director": "Roman Polanski", "genres": [], "imdbId": "tt0253474",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-232", "title": "Entre navajas y secretos", "year": 2019,
+        "director": "Rian Johnson", "genres": [], "imdbId": "tt8946378",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-233", "title": "Glass Onion: Un misterio de Knives Out", "year": 2022,
+        "director": "Rian Johnson", "genres": [], "imdbId": "tt11564570",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-234", "title": "Wake Up Dead Man: Un misterio de Knives Out", "year": 2025,
+        "director": "Rian Johnson", "genres": [], "imdbId": "tt14364480",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-235", "title": "Robot Dreams", "year": 2023,
+        "director": "Pablo Berger", "genres": [], "imdbId": "tt13429870",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-236", "title": "La hermanastra fea", "year": 2025,
+        "director": "Emilie Blichfeldt", "genres": [], "imdbId": "tt29344903",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-237", "title": "Las vidas posibles de Mr. Nobody", "year": 2009,
+        "director": "Jaco Van Dormael", "genres": [], "imdbId": "tt0485947",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-238", "title": "La gran estafa", "year": 2001,
+        "director": "Steven Soderbergh", "genres": [], "imdbId": "tt0240772",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-239", "title": "La nueva gran estafa", "year": 2004,
+        "director": "Steven Soderbergh", "genres": [], "imdbId": "tt0349903",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-240", "title": "Ahora son 13", "year": 2007,
+        "director": "Steven Soderbergh", "genres": [], "imdbId": "tt0496806",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-241", "title": "Siete psicópatas", "year": 2012,
+        "director": "Martin McDonagh", "genres": [], "imdbId": "tt1931533",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-242", "title": "Hellraiser: Puerta al infierno", "year": 1987,
+        "director": "Clive Barker", "genres": [], "imdbId": "tt0093177",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-243", "title": "El hombre bicentenario", "year": 1999,
+        "director": "Chris Columbus", "genres": [], "imdbId": "tt0182789",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-244", "title": "Mi pobre angelito", "year": 1990,
+        "director": "Chris Columbus", "genres": [], "imdbId": "tt0099785",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-245", "title": "Mi pobre angelito 2: Perdido en Nueva York", "year": 1992,
+        "director": "Chris Columbus", "genres": [], "imdbId": "tt0104431",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-246", "title": "El regalo prometido", "year": 1996,
+        "director": "Brian Levant", "genres": [], "imdbId": "tt0116705",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-247", "title": "Cuestión de honor", "year": 1992,
+        "director": "Rob Reiner", "genres": [], "imdbId": "tt0104257",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-248", "title": "Locos de ira", "year": 2003,
+        "director": "Peter Segal", "genres": [], "imdbId": "tt0305224",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-249", "title": "Sr. y Sra. Smith", "year": 2005,
+        "director": "Doug Liman", "genres": [], "imdbId": "tt0356910",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-250", "title": "Al filo del mañana", "year": 2014,
+        "director": "Doug Liman", "genres": [], "imdbId": "tt1631867",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-251", "title": "Jumper", "year": 2008,
+        "director": "Doug Liman", "genres": [], "imdbId": "tt0489099",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-252", "title": "La historia interminable", "year": 1984,
+        "director": "Wolfgang Petersen", "genres": [], "imdbId": "tt0088323",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-253", "title": "Troya", "year": 2004,
+        "director": "Wolfgang Petersen", "genres": [], "imdbId": "tt0332452",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-254", "title": "El avión del presidente", "year": 1997,
+        "director": "Wolfgang Petersen", "genres": [], "imdbId": "tt0118571",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-255", "title": "La tormenta perfecta", "year": 2000,
+        "director": "Wolfgang Petersen", "genres": [], "imdbId": "tt0177971",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-256", "title": "Poseidón", "year": 2006,
+        "director": "Wolfgang Petersen", "genres": [], "imdbId": "tt0409182",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-257", "title": "Scary Movie: Una película de miedo", "year": 2000,
+        "director": "Keenen Ivory Wayans", "genres": [], "imdbId": "tt0175142",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-258", "title": "¿Y dónde están las rubias?", "year": 2004,
+        "director": "Keenen Ivory Wayans", "genres": [], "imdbId": "tt0381707",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-259", "title": "Scary Movie 2: Otra película de miedo", "year": 2001,
+        "director": "Keenen Ivory Wayans", "genres": [], "imdbId": "tt0257106",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-260", "title": "Gigantes de acero", "year": 2011,
+        "director": "Shawn Levy", "genres": [], "imdbId": "tt0433035",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-261", "title": "Una noche en el museo", "year": 2006,
+        "director": "Shawn Levy", "genres": [], "imdbId": "tt0477347",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-262", "title": "Una noche en el museo 2", "year": 2009,
+        "director": "Shawn Levy", "genres": [], "imdbId": "tt1078912",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-263", "title": "Más barato por docena", "year": 2003,
+        "director": "Shawn Levy", "genres": [], "imdbId": "tt0349205",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-264", "title": "Eterno resplandor de una mente sin recuerdos", "year": 2004,
+        "director": "Michel Gondry", "genres": [], "imdbId": "tt0338013",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-265", "title": "The Truman Show: Historia de una vida", "year": 1998,
+        "director": "Peter Weir", "genres": [], "imdbId": "tt0120382",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-266", "title": "La máscara", "year": 1994,
+        "director": "Chuck Russell", "genres": [], "imdbId": "tt0110475",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-267", "title": "Una pareja de idiotas", "year": 1994,
+        "director": "Bobby Farrelly y Peter Farrelly", "genres": [], "imdbId": "tt0109686",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-268", "title": "Mentiroso, mentiroso", "year": 1997,
+        "director": "Tom Shadyac", "genres": [], "imdbId": "tt0119528",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-269", "title": "Ace Ventura: Un detective diferente", "year": 1994,
+        "director": "Tom Shadyac", "genres": [], "imdbId": "tt0109040",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-270", "title": "Todopoderoso", "year": 2003,
+        "director": "Tom Shadyac", "genres": [], "imdbId": "tt0315327",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-271", "title": "¡Sí señor!", "year": 2008,
+        "director": "Peyton Reed", "genres": [], "imdbId": "tt1068680",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-272", "title": "El Grinch", "year": 2000,
+        "director": "Ron Howard", "genres": [], "imdbId": "tt0170016",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-273", "title": "Ace Ventura: Operación África", "year": 1995,
+        "director": "Steve Oedekerk", "genres": [], "imdbId": "tt0112281",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-274", "title": "Una serie de eventos desafortunados", "year": 2004,
+        "director": "Brad Silberling", "genres": [], "imdbId": "tt0339291",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-275", "title": "El número 23", "year": 2007,
+        "director": "Joel Schumacher", "genres": [], "imdbId": "tt0481369",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-276", "title": "Irene, yo y mi otro yo", "year": 2000,
+        "director": "Bobby Farrelly y Peter Farrelly", "genres": [], "imdbId": "tt0183505",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-277", "title": "El insoportable", "year": 1996,
+        "director": "Ben Stiller", "genres": [], "imdbId": "tt0115798",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-278", "title": "Un cuento chino", "year": 2011,
+        "director": "Sebastián Borensztein", "genres": [], "imdbId": "tt1705786",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-279", "title": "La odisea de los giles", "year": 2019,
+        "director": "Sebastián Borensztein", "genres": [], "imdbId": "tt10384744",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-280", "title": "Sueño de fuga", "year": 1994,
+        "director": "Frank Darabont", "genres": [], "imdbId": "tt0111161",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-281", "title": "Milagros inesperados", "year": 1999,
+        "director": "Frank Darabont", "genres": [], "imdbId": "tt0120689",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-282", "title": "Cementerio de animales", "year": 1989,
+        "director": "Mary Lambert", "genres": [], "imdbId": "tt0098084",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-283", "title": "El sobreviviente", "year": 1987,
+        "director": "Paul Michael Glaser", "genres": [], "imdbId": "tt0093894",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-284", "title": "La ventana secreta", "year": 2004,
+        "director": "David Koepp", "genres": [], "imdbId": "tt0363988",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-285", "title": "El señor de la guerra", "year": 2005,
+        "director": "Andrew Niccol", "genres": [], "imdbId": "tt0399295",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-286", "title": "El precio del mañana", "year": 2011,
+        "director": "Andrew Niccol", "genres": [], "imdbId": "tt1637688",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-287", "title": "Anon", "year": 2018,
+        "director": "Andrew Niccol", "genres": [], "imdbId": "tt5397194",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-288", "title": "Star Wars: Episodio IV - Una nueva esperanza", "year": 1977,
+        "director": "George Lucas", "genres": [], "imdbId": "tt0076759",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-289", "title": "Star Wars: Episodio III - La venganza de los Sith", "year": 2005,
+        "director": "George Lucas", "genres": [], "imdbId": "tt0121766",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-290", "title": "Star Wars: Episodio II - El ataque de los clones", "year": 2002,
+        "director": "George Lucas", "genres": [], "imdbId": "tt0121765",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
+    },
+    {
+        "id": "fc-291", "title": "Star Wars: Episodio I - La amenaza fantasma", "year": 1999,
+        "director": "George Lucas", "genres": [], "imdbId": "tt0120915",
+        "imdbRating": null, "imdbVotes": null, "cast": [], "poster": "", "featured": false
     }
 ]
