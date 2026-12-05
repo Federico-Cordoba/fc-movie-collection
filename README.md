@@ -39,14 +39,20 @@ El formulario no agrega películas automáticamente: las sugerencias se revisan 
 
 ## Publicar y actualizar el catálogo
 
-El workflow de GitHub Actions despliega el sitio estático a GitHub Pages al hacer push a `main` y también se puede iniciar desde **Actions → Enrich catalog and deploy to GitHub Pages → Run workflow**. En pushes a `main`, consulta OMDb solo para los `imdbId` que no estaban en el catálogo del commit anterior. Si falta un snapshot anterior confiable, no hace consultas y continúa con el deploy. Las ejecuciones manuales tampoco consultan OMDb.
+El workflow de GitHub Actions despliega el sitio estático a GitHub Pages al hacer push a `main` y también se puede iniciar desde **Actions → Enrich catalog and deploy to GitHub Pages → Run workflow**. En pushes a `main`, consulta OMDb solo para los `imdbId` válidos que no estaban en el catálogo del commit anterior, omitiendo películas que ya tienen metadatos completos y reutilizando el caché persistente de [`scripts/omdb-cache.json`](scripts/omdb-cache.json). Si falta un snapshot anterior confiable, no hace consultas y continúa con el deploy. Por defecto, las ejecuciones manuales tampoco consultan OMDb salvo que habilites `enrich_missing` (por ejemplo, junto a `max_requests` para completar películas existentes por tandas sin superar el límite diario).
+
+También podés ejecutar el enriquecimiento localmente en tandas controladas con:
+
+```bash
+OMDB_API_KEY="tu_clave" node scripts/enrich-movies.js --missing --max-requests 100
+```
 
 Configuración inicial:
 1. En el repositorio, abrí **Settings → Secrets and variables → Actions** y creá el secret `OMDB_API_KEY` con una clave válida de OMDb.
 2. En **Settings → Pages → Build and deployment**, seleccioná **GitHub Actions** como origen.
 3. Confirmá que Actions esté habilitado y ejecutá el workflow manualmente para verificar la primera publicación.
 
-La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza una consulta de un ID nuevo, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado. Si OMDb no encuentra una película, no puede obtener sus datos, o faltan su rating o póster, se conserva el dato previo y se informa en el log. Los metadatos no disponibles no se vuelven a consultar automáticamente en pushes posteriores: una vez que el `imdbId` figura en el snapshot anterior, queda excluido aunque sus campos estén vacíos. Los datos enriquecidos se guardan en `data/movies.json` mediante un commit del bot; ese commit no vuelve a disparar el workflow. El resto de los campos del catálogo se preserva.
+La clave solo se usa como secret en el runner de Actions; no se incluye en el JavaScript ni se envía al navegador. Si falta o OMDb rechaza una consulta de un ID nuevo, el workflow falla con un mensaje claro y no publica un catálogo parcialmente actualizado, aunque el script guarda en `scripts/omdb-cache.json` las respuestas ya obtenidas para no volver a gastar esos tokens al reintentar. Si OMDb no encuentra una película, no puede obtener sus datos, o faltan su rating o póster, se conserva el dato previo, se informa en el log y el resultado queda cacheado temporalmente (30 días para errores de disponibilidad) para evitar reconsultas innecesarias. Los datos enriquecidos se guardan en `data/movies.json` (y `scripts/omdb-cache.json`) mediante un commit del bot; ese commit no vuelve a disparar el workflow. El resto de los campos del catálogo se preserva.
 
 Cada película se identifica mediante `imdbId`. El actualizador completa `imdbRating`, `imdbVotes` y `poster` cuando OMDb los proporciona; no inventa datos.
 

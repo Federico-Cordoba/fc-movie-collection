@@ -1,6 +1,16 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
 const test = require("node:test");
-const { loadPreviousMovies, updateMovies } = require("../scripts/enrich-movies");
+const {
+  isValidImdbId,
+  loadCache,
+  loadPreviousMovies,
+  parseCliOptions,
+  updateMovies,
+  writeJsonAtomic
+} = require("../scripts/enrich-movies");
 
 function response(data, { ok = true, status = 200 } = {}) {
   return { ok, status, json: async () => data };
@@ -289,4 +299,253 @@ test("no reintenta automáticamente un ID cuyo enriquecimiento anterior no estuv
   assert.equal(fetchCalls, 1);
   assert.equal(nextRun.requestCount, 0);
   assert.deepEqual(nextRun.movies, [movie]);
+});
+
+test("omite imdbId con formato inválido sin gastar consultas OMDb", async () => {
+  const warnings = [];
+  let fetchCalls = 0;
+  const result = await updateMovies(
+    [
+      { title: "Sin prefijo", imdbId: "1234567" },
+      { title: "Muy corto", imdbId: "tt123" }
+    ],
+    {
+      previousMovies: [],
+      warn: message => warnings.push(message),
+      fetchImpl: async () => {
+        fetchCalls += 1;
+        return response({});
+      }
+    }
+  );
+
+  assert.equal(isValidImdbId("tt1234567"), true);
+  assert.equal(isValidImdbId("tt123"), false);
+  assert.equal(fetchCalls, 0);
+  assert.equal(result.requestCount, 0);
+  assert.equal(result.unavailableCount, 2);
+  assert.match(warnings[0], /imdbId inválido/);
+});
+
+test("con skipComplete omite películas ya completas y reutiliza metadatos de duplicados", async () => {
+  let fetchCalls = 0;
+  const complete = {
+    id: "fc-1",
+    imdbId: "tt1234567",
+    imdbRating: 8.5,
+    imdbVotes: 50000,
+    poster: "https://example.com/p.jpg"
+  };
+  const incompleteDuplicate = {
+    id: "fc-2",
+    imdbId: "tt1234567",
+    imdbRating: null,
+    imdbVotes: null,
+    poster: ""
+  };
+
+  const result = await updateMovies([complete, incompleteDuplicate], {
+    previousMovies: [],
+    skipComplete: true,
+    fetchImpl: async () => {
+      fetchCalls += 1;
+      return response({});
+    }
+  });
+
+  assert.equal(fetchCalls, 0);
+  assert.equal(result.requestCount, 0);
+  assert.equal(result.skippedCompleteCount, 1);
+  assert.equal(result.enrichedCount, 1);
+  assert.equal(result.movies[1].imdbRating, 8.5);
+  assert.equal(result.movies[1].poster, "https://example.com/p.jpg");
+});
+
+test("usa el caché persistente para positivos y negativos dentro del TTL sin consultar OMDb", async () => {
+  let fetchCalls = 0;
+  const nowMs = Date.parse("2026-12-05T12:00:00.000Z");
+  const cache = {
+    tt1111111: {
+      imdbRating: 7.9,
+      imdbVotes: 9000,
+      poster: "https://example.com/cached.jpg",
+      checkedAt: "2026-11-01T00:00:00.000Z"
+    },
+    tt2222222: {
+      unavailable: true,
+      error: "Movie not found!",
+      checkedAt: "2026-12-01T00:00:00.000Z"
+    }
+  };
+
+  const result = await updateMovies(
+    [
+      { id: "1", imdbId: "tt1111111", imdbRating: null, imdbVotes: null, poster: "" },
+      { id: "2", imdbId: "tt2222222", imdbRating: null, imdbVotes: null, poster: "" }
+    ],
+    {
+      previousMovies: [],
+      cache,
+      now: () => nowMs,
+      fetchImpl: async () => {
+        fetchCalls += 1;
+        return response({});
+      }
+    }
+  );
+
+  assert.equal(fetchCalls, 0);
+  assert.equal(result.requestCount, 0);
+  assert.equal(result.cacheHitCount, 2);
+  assert.equal(result.enrichedCount, 1);
+  assert.equal(result.unavailableCount, 1);
+  assert.equal(result.movies[0].imdbRating, 7.9);
+  assert.equal(result.movies[0].poster, "https://example.com/cached.jpg");
+});
+
+test("reintenta entradas negativas del caché cuando vence el TTL", async () => {
+  let fetchCalls = 0;
+  const nowMs = Date.parse("2026-12-05T12:00:00.000Z");
+  const expiredCache = {
+    tt2222222: {
+      unavailable: true,
+      error: "Movie not found!",
+      checkedAt: "2026-10-01T00:00:00.000Z"
+    }
+  };
+
+  const result = await updateMovies(
+    [{ id: "2", imdbId: "tt2222222", imdbRating: null, imdbVotes: null, poster: "" }],
+    {
+      previousMovies: [],
+      apiKey: "test-key",
+      cache: expiredCache,
+      now: () => nowMs,
+      fetchImpl: async () => {
+        fetchCalls += 1;
+        return response({
+          Response: "True",
+          imdbRating: "8.0",
+          imdbVotes: "1,000",
+          Poster: "https://example.com/new.jpg"
+        });
+      }
+    }
+  );
+
+  assert.equal(fetchCalls, 1);
+  assert.equal(result.movies[0].imdbRating, 8.0);
+  assert.equal(result.cache.tt2222222.poster, "https://example.com/new.jpg");
+});
+
+test("respeta maxRequests y permite continuar luego desde el caché", async () => {
+  const warnings = [];
+  let fetchCalls = 0;
+  const movies = [
+    { id: "1", imdbId: "tt0000001", imdbRating: null, imdbVotes: null, poster: "" },
+    { id: "2", imdbId: "tt0000002", imdbRating: null, imdbVotes: null, poster: "" }
+  ];
+
+  const first = await updateMovies(movies, {
+    previousMovies: [],
+    apiKey: "test-key",
+    maxRequests: 1,
+    warn: message => warnings.push(message),
+    fetchImpl: async () => {
+      fetchCalls += 1;
+      return response({
+        Response: "True",
+        imdbRating: "7.5",
+        imdbVotes: "200",
+        Poster: "https://example.com/1.jpg"
+      });
+    }
+  });
+
+  assert.equal(fetchCalls, 1);
+  assert.equal(first.requestCount, 1);
+  assert.equal(first.deferredCount, 1);
+  assert.equal(first.movies[0].imdbRating, 7.5);
+  assert.equal(first.movies[1].imdbRating, null);
+  assert.match(warnings[0], /límite de 1 consultas OMDb/);
+});
+
+test("preserva en error.cache las respuestas ya pagadas cuando falla a mitad del lote", async () => {
+  let call = 0;
+  let capturedError;
+  const movies = [
+    { id: "1", imdbId: "tt0000001", imdbRating: null, imdbVotes: null, poster: "" },
+    { id: "2", imdbId: "tt0000002", imdbRating: null, imdbVotes: null, poster: "" }
+  ];
+
+  try {
+    await updateMovies(movies, {
+      previousMovies: [],
+      apiKey: "test-key",
+      fetchImpl: async () => {
+        call += 1;
+        if (call === 1) {
+          return response({
+            Response: "True",
+            imdbRating: "8.1",
+            imdbVotes: "3,000",
+            Poster: "https://example.com/1.jpg"
+          });
+        }
+        return response({ Response: "False", Error: "Request limit reached!" });
+      }
+    });
+  } catch (error) {
+    capturedError = error;
+  }
+
+  assert.ok(capturedError);
+  assert.match(capturedError.message, /Request limit reached!/);
+  assert.equal(capturedError.cache.tt0000001.imdbRating, 8.1);
+  assert.equal(capturedError.cache.tt0000002, undefined);
+});
+
+test("includeExisting enriquece películas sin snapshot previo", async () => {
+  let fetchCalls = 0;
+  const result = await updateMovies(
+    [{ id: "1", imdbId: "tt0000001", imdbRating: null, imdbVotes: null, poster: "" }],
+    {
+      previousMovies: null,
+      includeExisting: true,
+      apiKey: "test-key",
+      fetchImpl: async () => {
+        fetchCalls += 1;
+        return response({
+          Response: "True",
+          imdbRating: "9.0",
+          imdbVotes: "10,000",
+          Poster: "https://example.com/9.jpg"
+        });
+      }
+    }
+  );
+
+  assert.equal(fetchCalls, 1);
+  assert.equal(result.movies[0].imdbRating, 9.0);
+});
+
+test("parseCliOptions y caché en disco funcionan correctamente", () => {
+  assert.deepEqual(parseCliOptions(["--missing", "--max-requests=50"], {}), {
+    includeExisting: true,
+    maxRequests: 50
+  });
+  assert.deepEqual(parseCliOptions([], { ENRICH_MISSING: "true", OMDB_MAX_REQUESTS: "25" }), {
+    includeExisting: true,
+    maxRequests: 25
+  });
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "omdb-cache-test-"));
+  try {
+    const cacheFile = path.join(tmpDir, "omdb-cache.json");
+    assert.deepEqual(loadCache(cacheFile), {});
+    writeJsonAtomic(cacheFile, { tt1234567: { imdbRating: 8.2, imdbVotes: 100, poster: "https://x.com/a.jpg" } });
+    assert.equal(loadCache(cacheFile).tt1234567.imdbRating, 8.2);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

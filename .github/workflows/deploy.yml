@@ -5,6 +5,17 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      enrich_missing:
+        description: "Consultar OMDb también para películas existentes sin metadatos"
+        required: false
+        default: false
+        type: boolean
+      max_requests:
+        description: "Máximo de consultas a OMDb en esta ejecución (vacío = sin límite)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -36,15 +47,17 @@ jobs:
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          ENRICH_MISSING: ${{ inputs.enrich_missing || 'false' }}
+          OMDB_MAX_REQUESTS: ${{ inputs.max_requests || '' }}
       - name: Persist enriched metadata
         run: |
-          if git diff --quiet -- data/movies.json; then
+          if [ -z "$(git status --porcelain -- data/movies.json scripts/omdb-cache.json)" ]; then
             echo "No enriched metadata changes to persist."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/movies.json
+          git add -A -- data/movies.json scripts/omdb-cache.json
           git commit -m "chore: persist OMDb metadata for new movies"
           git push origin HEAD:main
       - name: Prepare static site
