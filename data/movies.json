@@ -1412,5 +1412,1155 @@
     "cast": [],
     "poster": "",
     "featured": false
-  }
+  },
+{
+        "id":  "fc-087",
+        "title":  "Terminator 2: El juicio final",
+        "year":  1991,
+        "director":  "James Cameron",
+        "genres":  [
+                       "Acción",
+                       "Aventura",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0103064",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Arnold Schwarzenegger",
+                     "Linda Hamilton",
+                     "Edward Furlong"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-088",
+        "title":  "Aliens: El regreso",
+        "year":  1986,
+        "director":  "James Cameron",
+        "genres":  [
+                       "Acción",
+                       "Aventura",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0090605",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Sigourney Weaver",
+                     "Michael Biehn",
+                     "Carrie Henn"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-089",
+        "title":  "Terminator",
+        "year":  1984,
+        "director":  "James Cameron",
+        "genres":  [
+                       "Acción",
+                       "Aventura",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0088247",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Arnold Schwarzenegger",
+                     "Linda Hamilton",
+                     "Michael Biehn"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-090",
+        "title":  "Titanic",
+        "year":  1997,
+        "director":  "James Cameron",
+        "genres":  [
+                       "Drama",
+                       "Romance"
+                   ],
+        "imdbId":  "tt0120338",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Kate Winslet",
+                     "Billy Zane"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-091",
+        "title":  "Mentiras verdaderas",
+        "year":  1994,
+        "director":  "James Cameron",
+        "genres":  [
+                       "Acción",
+                       "Comedia",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0111503",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Arnold Schwarzenegger",
+                     "Jamie Lee Curtis",
+                     "Tom Arnold"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-092",
+        "title":  "Rescatando al soldado Ryan",
+        "year":  1998,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Drama",
+                       "Bélico"
+                   ],
+        "imdbId":  "tt0120815",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tom Hanks",
+                     "Matt Damon",
+                     "Tom Sizemore"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-093",
+        "title":  "Indiana Jones y los cazadores del arca perdida",
+        "year":  1981,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura"
+                   ],
+        "imdbId":  "tt0082971",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Harrison Ford",
+                     "Karen Allen",
+                     "Paul Freeman"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-094",
+        "title":  "Jurassic Park",
+        "year":  1993,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0107290",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Sam Neill",
+                     "Laura Dern",
+                     "Jeff Goldblum"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-095",
+        "title":  "Indiana Jones y la última cruzada",
+        "year":  1989,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura"
+                   ],
+        "imdbId":  "tt0097576",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Harrison Ford",
+                     "Sean Connery",
+                     "Alison Doody"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-096",
+        "title":  "Tiburón",
+        "year":  1975,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura",
+                       "Drama",
+                       "Terror"
+                   ],
+        "imdbId":  "tt0073195",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Roy Scheider",
+                     "Robert Shaw",
+                     "Richard Dreyfuss"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-097",
+        "title":  "Atrápame si puedes",
+        "year":  2002,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Biografía",
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0264464",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Tom Hanks",
+                     "Christopher Walken"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-098",
+        "title":  "E.T., el extraterrestre",
+        "year":  1982,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura",
+                       "Familia",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0083866",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Henry Thomas",
+                     "Drew Barrymore",
+                     "Peter Coyote"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-099",
+        "title":  "Minority Report: Sentencia previa",
+        "year":  2002,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Acción",
+                       "Crimen",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt0181689",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tom Cruise",
+                     "Colin Farrell",
+                     "Samantha Morton"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-100",
+        "title":  "Inteligencia Artificial",
+        "year":  2001,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura",
+                       "Drama",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0212720",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Haley Joel Osment",
+                     "Jude Law",
+                     "Frances O\u0026apos;Connor"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-101",
+        "title":  "Hook: El retorno del capitán Garfio",
+        "year":  1991,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Aventura",
+                       "Comedia",
+                       "Familia"
+                   ],
+        "imdbId":  "tt0102057",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Dustin Hoffman",
+                     "Robin Williams",
+                     "Julia Roberts"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-102",
+        "title":  "La guerra de los mundos",
+        "year":  2005,
+        "director":  "Steven Spielberg",
+        "genres":  [
+                       "Acción",
+                       "Aventura",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0407304",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tom Cruise",
+                     "Dakota Fanning",
+                     "Tim Robbins"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-103",
+        "title":  "Forrest Gump",
+        "year":  1994,
+        "director":  "Robert Zemeckis",
+        "genres":  [
+                       "Drama",
+                       "Romance"
+                   ],
+        "imdbId":  "tt0109830",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tom Hanks",
+                     "Robin Wright",
+                     "Gary Sinise"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-104",
+        "title":  "Náufrago",
+        "year":  2000,
+        "director":  "Robert Zemeckis",
+        "genres":  [
+                       "Aventura",
+                       "Drama",
+                       "Romance"
+                   ],
+        "imdbId":  "tt0162222",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tom Hanks",
+                     "Helen Hunt",
+                     "Paul Sanchez"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-105",
+        "title":  "¿Quién engañó a Roger Rabbit?",
+        "year":  1988,
+        "director":  "Robert Zemeckis",
+        "genres":  [
+                       "Animación",
+                       "Aventura",
+                       "Comedia"
+                   ],
+        "imdbId":  "tt0096438",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Bob Hoskins",
+                     "Christopher Lloyd",
+                     "Joanna Cassidy"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-106",
+        "title":  "El vuelo",
+        "year":  2012,
+        "director":  "Robert Zemeckis",
+        "genres":  [
+                       "Drama",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt1907668",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Denzel Washington",
+                     "Kelly Reilly",
+                     "Don Cheadle"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-107",
+        "title":  "La muerte le sienta bien",
+        "year":  1992,
+        "director":  "Robert Zemeckis",
+        "genres":  [
+                       "Comedia",
+                       "Fantasía",
+                       "Terror"
+                   ],
+        "imdbId":  "tt0104070",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Meryl Streep",
+                     "Bruce Willis",
+                     "Goldie Hawn"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-108",
+        "title":  "Alien, el octavo pasajero",
+        "year":  1979,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0078748",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Sigourney Weaver",
+                     "Tom Skerritt",
+                     "John Hurt"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-109",
+        "title":  "Gladiador",
+        "year":  2000,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Acción",
+                       "Aventura",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0172495",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Russell Crowe",
+                     "Joaquin Phoenix",
+                     "Connie Nielsen"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-110",
+        "title":  "Blade Runner",
+        "year":  1982,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Acción",
+                       "Drama",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt0083658",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Harrison Ford",
+                     "Rutger Hauer",
+                     "Sean Young"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-111",
+        "title":  "Misión rescate",
+        "year":  2015,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Aventura",
+                       "Drama",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt3659388",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Matt Damon",
+                     "Jessica Chastain",
+                     "Kristen Wiig"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-112",
+        "title":  "Thelma \u0026 Louise",
+        "year":  1991,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Aventura",
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0103074",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Susan Sarandon",
+                     "Geena Davis",
+                     "Harvey Keitel"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-113",
+        "title":  "Gángster americano",
+        "year":  2007,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Biografía",
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0765429",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Denzel Washington",
+                     "Russell Crowe",
+                     "Chiwetel Ejiofor"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-114",
+        "title":  "La caída del Halcón Negro",
+        "year":  2002,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Acción",
+                       "Drama",
+                       "Historia"
+                   ],
+        "imdbId":  "tt0265086",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Josh Hartnett",
+                     "Ewan McGregor",
+                     "Tom Sizemore"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-115",
+        "title":  "Prometeo",
+        "year":  2012,
+        "director":  "Ridley Scott",
+        "genres":  [
+                       "Aventura",
+                       "Ciencia ficción"
+                   ],
+        "imdbId":  "tt1446714",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Noomi Rapace",
+                     "Logan Marshall-Green",
+                     "Michael Fassbender"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-116",
+        "title":  "Pesadilla en la calle Elm",
+        "year":  1984,
+        "director":  "Wes Craven",
+        "genres":  [
+                       "Terror"
+                   ],
+        "imdbId":  "tt0087800",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Heather Langenkamp",
+                     "Johnny Depp",
+                     "Robert Englund"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-117",
+        "title":  "Scream: Vigila quién llama",
+        "year":  1996,
+        "director":  "Wes Craven",
+        "genres":  [
+                       "Terror",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt0117571",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Neve Campbell",
+                     "Courteney Cox",
+                     "David Arquette"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-118",
+        "title":  "Scream 2",
+        "year":  1997,
+        "director":  "Wes Craven",
+        "genres":  [
+                       "Terror",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt0120082",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Neve Campbell",
+                     "Courteney Cox",
+                     "David Arquette"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-119",
+        "title":  "Vuelo nocturno",
+        "year":  2005,
+        "director":  "Wes Craven",
+        "genres":  [
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0421239",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Rachel McAdams",
+                     "Cillian Murphy",
+                     "Brian Cox"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-120",
+        "title":  "La última casa a la izquierda",
+        "year":  1972,
+        "director":  "Wes Craven",
+        "genres":  [
+                       "Terror",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0068833",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Sandra Peabody",
+                     "Lucy Grantham",
+                     "David Hess"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-121",
+        "title":  "Scream 4",
+        "year":  2011,
+        "director":  "Wes Craven",
+        "genres":  [
+                       "Terror",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt1262416",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Neve Campbell",
+                     "Courteney Cox",
+                     "David Arquette"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-122",
+        "title":  "El club de la pelea",
+        "year":  1999,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0137523",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Brad Pitt",
+                     "Edward Norton",
+                     "Meat Loaf"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-123",
+        "title":  "Seven: Los siete pecados capitales",
+        "year":  1995,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt0114369",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Morgan Freeman",
+                     "Brad Pitt",
+                     "Kevin Spacey"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-124",
+        "title":  "La red social",
+        "year":  2010,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Biografía",
+                       "Drama"
+                   ],
+        "imdbId":  "tt1285016",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Jesse Eisenberg",
+                     "Andrew Garfield",
+                     "Justin Timberlake"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-125",
+        "title":  "Zodiac",
+        "year":  2007,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt0443706",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Jake Gyllenhaal",
+                     "Robert Downey Jr.",
+                     "Mark Ruffalo"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-126",
+        "title":  "El curioso caso de Benjamin Button",
+        "year":  2008,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Drama",
+                       "Fantasía",
+                       "Romance"
+                   ],
+        "imdbId":  "tt0421715",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Brad Pitt",
+                     "Cate Blanchett",
+                     "Tilda Swinton"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-127",
+        "title":  "La chica del dragón tatuado",
+        "year":  2011,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Misterio"
+                   ],
+        "imdbId":  "tt1568346",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Daniel Craig",
+                     "Rooney Mara",
+                     "Christoph Waltz"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-128",
+        "title":  "Alucinaciones del pasado / Perdidos en la noche",
+        "year":  1997,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Drama",
+                       "Misterio",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0119174",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Michael Douglas",
+                     "Deborah Kara Unger",
+                     "Sean Penn"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-129",
+        "title":  "La habitación del pánico",
+        "year":  2002,
+        "director":  "David Fincher",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0258000",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Jodie Foster",
+                     "Kristen Stewart",
+                     "Forest Whitaker"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-130",
+        "title":  "Sin lugar para los débiles",
+        "year":  2007,
+        "director":  "Ethan Coen y Joel Coen",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0477348",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tommy Lee Jones",
+                     "Javier Bardem",
+                     "Josh Brolin"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-131",
+        "title":  "Fargo",
+        "year":  1996,
+        "director":  "Joel Coen y Ethan Coen",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0116282",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "William H. Macy",
+                     "Frances McDormand",
+                     "Steve Buscemi"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-132",
+        "title":  "El gran Lebowski",
+        "year":  1998,
+        "director":  "Joel Coen y Ethan Coen",
+        "genres":  [
+                       "Comedia",
+                       "Crimen"
+                   ],
+        "imdbId":  "tt0118715",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Jeff Bridges",
+                     "John Goodman",
+                     "Julianne Moore"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-133",
+        "title":  "Balada de Buster Scruggs",
+        "year":  2018,
+        "director":  "Ethan Coen y Joel Coen",
+        "genres":  [
+                       "Comedia",
+                       "Drama",
+                       "Musical"
+                   ],
+        "imdbId":  "tt6412452",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Tim Blake Nelson",
+                     "Willie Watson",
+                     "Clancy Brown"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-134",
+        "title":  "Buenos muchachos",
+        "year":  1990,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Biografía",
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0099685",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Robert De Niro",
+                     "Ray Liotta",
+                     "Joe Pesci"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-135",
+        "title":  "Los infiltrados",
+        "year":  2006,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt0407887",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Matt Damon",
+                     "Jack Nicholson"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-136",
+        "title":  "Taxi Driver",
+        "year":  1976,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0075314",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Robert De Niro",
+                     "Jodie Foster",
+                     "Cybill Shepherd"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-137",
+        "title":  "El lobo de Wall Street",
+        "year":  2013,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Biografía",
+                       "Comedia",
+                       "Crimen"
+                   ],
+        "imdbId":  "tt0993846",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Jonah Hill",
+                     "Margot Robbie"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-138",
+        "title":  "La isla siniestra",
+        "year":  2010,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Misterio",
+                       "Thriller"
+                   ],
+        "imdbId":  "tt1130884",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Emily Mortimer",
+                     "Mark Ruffalo"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-139",
+        "title":  "Casino",
+        "year":  1995,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0112641",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Robert De Niro",
+                     "Sharon Stone",
+                     "Joe Pesci"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-140",
+        "title":  "El irlandés",
+        "year":  2019,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Biografía",
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt1302006",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Robert De Niro",
+                     "Al Pacino",
+                     "Joe Pesci"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-141",
+        "title":  "Los asesinos de la luna",
+        "year":  2023,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Crimen",
+                       "Drama",
+                       "Historia"
+                   ],
+        "imdbId":  "tt5537002",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Robert De Niro",
+                     "Lily Gladstone"
+                 ],
+        "poster":  "",
+        "featured":  false
+    },
+    {
+        "id":  "fc-142",
+        "title":  "Pandillas de Nueva York",
+        "year":  2002,
+        "director":  "Martin Scorsese",
+        "genres":  [
+                       "Crimen",
+                       "Drama"
+                   ],
+        "imdbId":  "tt0217505",
+        "imdbRating":  null,
+        "imdbVotes":  null,
+        "cast":  [
+                     "Leonardo DiCaprio",
+                     "Cameron Diaz",
+                     "Daniel Day-Lewis"
+                 ],
+        "poster":  "",
+        "featured":  false
+    }
 ]
