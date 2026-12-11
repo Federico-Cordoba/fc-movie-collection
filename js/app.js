@@ -7,8 +7,27 @@ const TRANSLATIONS = {
   es: {
     metaDescription: "FC Movie Collection — una colección personal de películas imperdibles.",
     brandAria: "FC Movie Collection inicio",
+    navRecommend: "Ruleta de cine",
     navCollection: "Colección",
     navSuggest: "Sugerir una película",
+    recommendEyebrow: "¿NO SABÉS QUÉ VER?",
+    recommendHeading: "Ruleta de cine",
+    recommendCopy: "Dejá que el catálogo elija al azar o combiná uno o más géneros para acotar la búsqueda.",
+    recommendModeAria: "Modo de recomendación",
+    recommendGenresAria: "Seleccionar géneros",
+    modeRandom: "Sorprendeme",
+    modeGenre: "Por género",
+    recommendCta: "Girar ruleta",
+    recommendSpinning: "Girando...",
+    recommendPlaceholder: "Todavía no giraste la ruleta. Tocá «Girar ruleta» para empezar.",
+    recommendSelectHint: "Elegí uno o más géneros (sin selección toma todo el catálogo).",
+    recommendNoMatch: "Ninguna película combina todos esos géneros.",
+    recommendMatchSingle: "película coincide",
+    recommendMatchPlural: "películas coinciden",
+    recommendEmptyPick: "No hay películas que cumplan con esos géneros. Probá quitar algún filtro.",
+    recommendPickLabel: "RECOMENDACIÓN PARA VER",
+    recommendOpenDetails: "Ver ficha completa",
+    recommendAnother: "Probar otra",
     langToggleAria: "Cambiar idioma a inglés",
     themeAria: "Alternar tema claro y oscuro",
     themeLight: "Tema claro",
@@ -77,8 +96,27 @@ const TRANSLATIONS = {
   en: {
     metaDescription: "FC Movie Collection — a personal collection of must-watch movies.",
     brandAria: "FC Movie Collection home",
+    navRecommend: "Movie Roulette",
     navCollection: "Collection",
     navSuggest: "Suggest a movie",
+    recommendEyebrow: "CAN'T DECIDE?",
+    recommendHeading: "Movie Roulette",
+    recommendCopy: "Let the catalog pick at random or combine one or more genres to narrow it down.",
+    recommendModeAria: "Recommendation mode",
+    recommendGenresAria: "Select genres",
+    modeRandom: "Surprise me",
+    modeGenre: "By genre",
+    recommendCta: "Spin the roulette",
+    recommendSpinning: "Spinning...",
+    recommendPlaceholder: "You haven't spun the roulette yet. Click “Spin the roulette” to start.",
+    recommendSelectHint: "Pick one or more genres (none selected uses the full catalog).",
+    recommendNoMatch: "No movie matches all selected genres.",
+    recommendMatchSingle: "movie matches",
+    recommendMatchPlural: "movies match",
+    recommendEmptyPick: "No movies match those genres. Try removing a filter.",
+    recommendPickLabel: "RECOMMENDED TO WATCH",
+    recommendOpenDetails: "View full details",
+    recommendAnother: "Try another",
     langToggleAria: "Switch language to Spanish",
     themeAria: "Toggle light and dark theme",
     themeLight: "Light theme",
@@ -155,10 +193,20 @@ const directorFilter = $("#directorFilter");
 const sortSelect = $("#sortSelect");
 const themeToggle = $("#themeToggle");
 const langToggle = $("#langToggle");
+const modeRandomBtn = $("#modeRandomBtn");
+const modeGenreBtn = $("#modeGenreBtn");
+const recommenderGenres = $("#recommenderGenres");
+const recommendBtn = $("#recommendBtn");
+const recommenderStatus = $("#recommenderStatus");
+const recommenderResult = $("#recommenderResult");
 const THEME_STORAGE_KEY = "fc-movie-collection-theme";
 const LANG_STORAGE_KEY = "fc-movie-collection-lang";
 
 let currentLang = loadLangPreference();
+let recommenderMode = "random";
+const selectedGenres = new Set();
+let lastRecommendedMovie = null;
+let isRouletteSpinning = false;
 
 function t(key) {
   return TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.es[key] ?? "";
@@ -202,6 +250,8 @@ function applyLanguage(lang) {
 
   applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   if (movies.length > 0) renderMovies();
+  updateRecommenderUI();
+  if (lastRecommendedMovie) renderRecommendedMovie(lastRecommendedMovie);
 }
 
 function applyTheme(theme) {
@@ -251,8 +301,10 @@ async function loadMovies() {
     if (!response.ok) throw new Error("No se pudo cargar movies.json");
     movies = await response.json();
     populateFilters();
+    populateRecommenderGenres();
     updateStats();
     renderMovies();
+    updateRecommenderUI();
   } catch (error) {
     grid.innerHTML = `<p class="empty-state">${escapeHTML(t("loadError"))}</p>`;
     console.error(error);
@@ -269,6 +321,169 @@ function populateFilters() {
 function updateStats() {
   $("#totalMovies").textContent = movies.length;
   $("#totalDirectors").textContent = new Set(movies.map(m => m.director)).size;
+}
+
+function getRecommendationCandidates(movieList = movies, mode = recommenderMode, genresSet = selectedGenres) {
+  if (mode === "genre" && genresSet.size > 0) {
+    return movieList.filter(movie => {
+      const movieGenres = movie.genres || [];
+      return [...genresSet].every(genre => movieGenres.includes(genre));
+    });
+  }
+  return movieList.slice();
+}
+
+function pickRandomMovie(candidates, previousMovieId = lastRecommendedMovie?.id, randomFn = Math.random) {
+  if (!candidates.length) return null;
+  if (candidates.length === 1) return candidates[0];
+  const pool = previousMovieId ? candidates.filter(movie => movie.id !== previousMovieId) : candidates;
+  const activePool = pool.length ? pool : candidates;
+  return activePool[Math.floor(randomFn() * activePool.length)];
+}
+
+function populateRecommenderGenres() {
+  if (!recommenderGenres) return;
+  const genres = [...new Set(movies.flatMap(movie => movie.genres || []))].sort((a, b) => a.localeCompare(b, currentLang));
+  recommenderGenres.innerHTML = genres
+    .map(genre => `<button type="button" class="genre-pill${selectedGenres.has(genre) ? " is-selected" : ""}" data-genre="${escapeHTML(genre)}" aria-pressed="${selectedGenres.has(genre)}">${escapeHTML(genre)}</button>`)
+    .join("");
+}
+
+function setRecommenderMode(mode) {
+  recommenderMode = mode === "genre" ? "genre" : "random";
+  updateRecommenderUI();
+}
+
+function updateRecommenderUI() {
+  if (modeRandomBtn) {
+    const isRandom = recommenderMode === "random";
+    modeRandomBtn.classList.toggle("is-active", isRandom);
+    modeRandomBtn.setAttribute("aria-selected", String(isRandom));
+  }
+  if (modeGenreBtn) {
+    const isGenre = recommenderMode === "genre";
+    modeGenreBtn.classList.toggle("is-active", isGenre);
+    modeGenreBtn.setAttribute("aria-selected", String(isGenre));
+  }
+  if (recommenderGenres) {
+    recommenderGenres.classList.toggle("hidden", recommenderMode !== "genre");
+  }
+  const candidates = getRecommendationCandidates();
+  if (recommendBtn) {
+    recommendBtn.disabled = isRouletteSpinning || (movies.length > 0 && candidates.length === 0);
+  }
+  if (recommenderStatus) {
+    if (recommenderMode !== "genre" || movies.length === 0) {
+      recommenderStatus.textContent = "";
+    } else if (selectedGenres.size === 0) {
+      recommenderStatus.textContent = t("recommendSelectHint");
+    } else if (candidates.length === 0) {
+      recommenderStatus.textContent = t("recommendNoMatch");
+    } else {
+      recommenderStatus.textContent = `${candidates.length} ${candidates.length === 1 ? t("recommendMatchSingle") : t("recommendMatchPlural")}`;
+    }
+  }
+}
+
+function renderRecommendedMovie(movie, { animate = false } = {}) {
+  if (!recommenderResult) return;
+  recommenderResult.classList?.remove("is-rouletting");
+  if (!movie) {
+    recommenderResult.innerHTML = `<div class="recommender-placeholder">${escapeHTML(t("recommendEmptyPick"))}</div>`;
+    return;
+  }
+  const posterUrl = typeof movie.poster === "string" && /^https?:\/\//i.test(movie.poster.trim())
+    ? movie.poster.trim()
+    : "";
+  const initials = movie.title.split(/\s+/).slice(0, 3).map(word => word[0]).join("");
+  const rating = movie.imdbRating ? `★ ${Number(movie.imdbRating).toFixed(1)}` : "IMDb —";
+  recommenderResult.innerHTML = `
+    <div class="recommend-card${animate ? " is-revealed" : ""}">
+      <div class="recommend-poster">
+        ${posterUrl ? `<img src="${escapeHTML(posterUrl)}" alt="${escapeHTML(`${t("posterPrefix")} ${movie.title}`)}">` : ""}
+        <span class="recommend-poster-initials">${posterUrl ? "" : escapeHTML(initials)}</span>
+      </div>
+      <div class="recommend-info">
+        <div class="eyebrow">${escapeHTML(t("recommendPickLabel"))}</div>
+        <h3>${escapeHTML(movie.title)}</h3>
+        <div class="recommend-meta">${movie.year} · ${escapeHTML(movie.director)} · ${rating}</div>
+        <div class="recommend-tags">${(movie.genres || []).map(g => `<span>${escapeHTML(g)}</span>`).join("")}</div>
+        <div class="recommend-card-actions">
+          <button type="button" class="recommend-btn" id="recommendOpenBtn">${escapeHTML(t("recommendOpenDetails"))}</button>
+          <button type="button" class="recommend-secondary-btn" id="recommendRetryBtn">${escapeHTML(t("recommendAnother"))}</button>
+        </div>
+      </div>
+    </div>`;
+  const posterImage = recommenderResult.querySelector?.("img");
+  if (posterImage) {
+    posterImage.addEventListener("error", () => {
+      posterImage.remove();
+      const initialsEl = recommenderResult.querySelector?.(".recommend-poster-initials");
+      if (initialsEl) initialsEl.textContent = initials;
+    }, { once: true });
+  }
+}
+
+function renderRouletteTick(movie) {
+  if (!recommenderResult || !movie) return;
+  recommenderResult.classList?.add("is-rouletting");
+  recommenderResult.innerHTML = `
+    <div class="roulette-ticker">
+      <div class="eyebrow">${escapeHTML(t("recommendSpinning"))}</div>
+      <div class="roulette-ticker-title">${escapeHTML(movie.title)}</div>
+      <div class="roulette-ticker-meta">${movie.year} · ${escapeHTML(movie.director)}</div>
+    </div>`;
+}
+
+function setSpinningState(spinning) {
+  isRouletteSpinning = spinning;
+  recommendBtn?.classList?.toggle("is-spinning", spinning);
+  const retryBtn = recommenderResult?.querySelector?.("#recommendRetryBtn");
+  if (retryBtn) retryBtn.disabled = spinning;
+  updateRecommenderUI();
+}
+
+function recommendMovie() {
+  if (isRouletteSpinning) return null;
+  const candidates = getRecommendationCandidates();
+  const picked = pickRandomMovie(candidates);
+  if (!picked) {
+    lastRecommendedMovie = null;
+    renderRecommendedMovie(null);
+    return null;
+  }
+
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReducedMotion || candidates.length < 2 || typeof setTimeout !== "function") {
+    lastRecommendedMovie = picked;
+    renderRecommendedMovie(picked, { animate: !prefersReducedMotion });
+    return picked;
+  }
+
+  setSpinningState(true);
+  const delays = [0, 80, 165, 260, 370, 500];
+  const finalDelay = 660;
+  let lastTickId = null;
+
+  delays.forEach(delay => {
+    setTimeout(() => {
+      const sample = pickRandomMovie(candidates, lastTickId);
+      lastTickId = sample?.id ?? null;
+      renderRouletteTick(sample);
+    }, delay);
+  });
+
+  setTimeout(() => {
+    lastRecommendedMovie = picked;
+    setSpinningState(false);
+    renderRecommendedMovie(picked, { animate: true });
+  }, finalDelay);
+
+  return picked;
 }
 
 function getFilteredMovies() {
@@ -368,6 +583,27 @@ grid.addEventListener("keydown", event => {
 });
 $("#dialogClose").addEventListener("click", () => $("#movieDialog").close());
 $("#movieDialog").addEventListener("click", event => { if (event.target === $("#movieDialog")) $("#movieDialog").close(); });
+
+modeRandomBtn?.addEventListener("click", () => setRecommenderMode("random"));
+modeGenreBtn?.addEventListener("click", () => setRecommenderMode("genre"));
+recommenderGenres?.addEventListener("click", event => {
+  const pill = event.target.closest?.(".genre-pill");
+  if (!pill) return;
+  const genre = pill.dataset.genre;
+  if (selectedGenres.has(genre)) selectedGenres.delete(genre);
+  else selectedGenres.add(genre);
+  pill.classList.toggle("is-selected", selectedGenres.has(genre));
+  pill.setAttribute("aria-pressed", String(selectedGenres.has(genre)));
+  updateRecommenderUI();
+});
+recommendBtn?.addEventListener("click", recommendMovie);
+recommenderResult?.addEventListener("click", event => {
+  if (event.target.closest?.("#recommendOpenBtn") && lastRecommendedMovie) {
+    openMovie(lastRecommendedMovie);
+  } else if (event.target.closest?.("#recommendRetryBtn")) {
+    recommendMovie();
+  }
+});
 
 $("#suggestionForm").addEventListener("submit", async event => {
   event.preventDefault();

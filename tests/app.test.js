@@ -168,3 +168,25 @@ test("el idioma inglés guardado se aplica al iniciar", () => {
   assert.equal(context.document.documentElement.lang, "en");
   assert.equal(elements.get("#themeToggle .theme-toggle-label").textContent, "Light theme");
 });
+
+test("getRecommendationCandidates filtra por uno o más géneros y pickRandomMovie evita repetir", () => {
+  const { context } = loadApp();
+  const sample = [
+    { id: "1", title: "Creep", genres: ["Terror", "Thriller"] },
+    { id: "2", title: "Los ojos de Julia", genres: ["Terror", "Misterio", "Thriller"] },
+    { id: "3", title: "High-Rise", genres: ["Drama", "Ciencia ficción", "Thriller"] }
+  ];
+
+  const allRandom = context.getRecommendationCandidates(sample, "random", new Set(["Terror"]));
+  assert.equal(allRandom.length, 3);
+
+  const terrorAndMystery = context.getRecommendationCandidates(sample, "genre", new Set(["Terror", "Misterio"]));
+  assert.deepEqual(terrorAndMystery.map(m => m.id), ["2"]);
+
+  const thrillerMovies = context.getRecommendationCandidates(sample, "genre", new Set(["Thriller"]));
+  assert.equal(thrillerMovies.length, 3);
+
+  const picked = context.pickRandomMovie(sample.slice(0, 2), "1", () => 0);
+  assert.equal(picked.id, "2");
+  assert.equal(context.pickRandomMovie([], null), null);
+});

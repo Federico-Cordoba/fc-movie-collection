@@ -11,12 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/movie-dialog.css">
+  <link rel="stylesheet" href="css/recommender.css">
   <link rel="stylesheet" href="css/themes.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="FC Movie Collection inicio" data-i18n-aria="brandAria">FC<span>.</span> <small>MOVIE COLLECTION</small></a>
     <nav>
+      <a href="#recomendador" data-i18n="navRecommend">Ruleta de cine</a>
       <a href="#coleccion" data-i18n="navCollection">Colección</a>
       <a href="#sugerencias" data-i18n="navSuggest">Sugerir una película</a>
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar idioma a inglés" title="Español / English">
@@ -39,6 +41,39 @@
         <div><strong id="totalMovies">—</strong><span data-i18n="statMovies">PELÍCULAS</span></div>
         <div><strong id="totalDirectors">—</strong><span data-i18n="statDirectors">DIRECTORES</span></div>
         <div><strong>∞</strong><span data-i18n="statDiscover">POR DESCUBRIR</span></div>
+      </div>
+    </section>
+    <section class="recommender section" id="recomendador">
+      <div class="recommender-shell">
+        <div class="recommender-copy">
+          <div class="eyebrow" data-i18n="recommendEyebrow">¿NO SABÉS QUÉ VER?</div>
+          <h2><span data-i18n="recommendHeading">Ruleta de cine</span><span>.</span></h2>
+          <p data-i18n="recommendCopy">Dejá que el catálogo elija al azar o combiná uno o más géneros para acotar la búsqueda.</p>
+          <div class="recommender-modes" role="tablist" aria-label="Modo de recomendación" data-i18n-aria="recommendModeAria">
+            <button class="mode-tab is-active" id="modeRandomBtn" type="button" role="tab" aria-selected="true" data-mode="random" data-i18n="modeRandom">Sorprendeme</button>
+            <button class="mode-tab" id="modeGenreBtn" type="button" role="tab" aria-selected="false" data-mode="genre" data-i18n="modeGenre">Por género</button>
+          </div>
+          <div class="recommender-genres hidden" id="recommenderGenres" aria-label="Seleccionar géneros" data-i18n-aria="recommendGenresAria"></div>
+          <div class="recommender-actions">
+            <button class="recommend-btn" id="recommendBtn" type="button">
+              <span class="roulette-wheel" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="2.2"/>
+                  <line x1="12" y1="3" x2="12" y2="7.5"/>
+                  <line x1="12" y1="16.5" x2="12" y2="21"/>
+                  <line x1="3" y1="12" x2="7.5" y2="12"/>
+                  <line x1="16.5" y1="12" x2="21" y2="12"/>
+                </svg>
+              </span>
+              <span data-i18n="recommendCta">Girar ruleta</span>
+            </button>
+            <span class="recommender-status" id="recommenderStatus" role="status"></span>
+          </div>
+        </div>
+        <div class="recommender-result" id="recommenderResult" aria-live="polite">
+          <div class="recommender-placeholder" data-i18n="recommendPlaceholder">Todavía no giraste la ruleta. Tocá «Girar ruleta» para empezar.</div>
+        </div>
       </div>
     </section>
     <section class="collection section" id="coleccion">

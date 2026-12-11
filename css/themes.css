@@ -223,6 +223,37 @@
   color: #363732;
 }
 
+:root[data-theme="light"] .recommender {
+  background: #f2f0e9;
+}
+
+:root[data-theme="light"] .mode-tab.is-active,
+:root[data-theme="light"] .recommend-btn {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .genre-pill.is-selected {
+  background: rgba(138, 100, 28, .12);
+  color: #634b1c;
+}
+
+:root[data-theme="light"] .recommend-poster {
+  background: linear-gradient(145deg, #dedbd2, #c9c6bd);
+}
+
+:root[data-theme="light"] .recommend-poster-initials {
+  color: #755316;
+}
+
+:root[data-theme="light"] .recommend-tags span {
+  border-color: #b6a477;
+  color: #634b1c;
+}
+
+:root[data-theme="light"] .recommender-result.is-rouletting {
+  box-shadow: 0 0 0 1px rgba(138, 100, 28, .22), 0 12px 28px rgba(0, 0, 0, .08);
+}
+
 @media (max-width: 600px) {
   .topbar nav {
     gap: 10px;
