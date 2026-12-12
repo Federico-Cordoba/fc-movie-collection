@@ -5167,5 +5167,867 @@
     ],
     "poster": "https://m.media-amazon.com/images/M/MV5BMjE1MjlmOWYtYzdjMS00OTgwLThjMDctZWU4N2FkZjgyNTJiXkEyXkFqcGc@._V1_QL75_UY562_CR2,0,380,562_.jpg",
     "featured": false
+  },
+  {
+    "id": "fc-296",
+    "title": "¿Y dónde está el piloto?",
+    "year": 1980,
+    "director": "Jim Abrahams, David Zucker y Jerry Zucker",
+    "genres": [
+      "Comedia"
+    ],
+    "imdbId": "tt0080339",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Robert Hays",
+      "Julie Hagerty",
+      "Leslie Nielsen"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-297",
+    "title": "Poltergeist",
+    "year": 1982,
+    "director": "Tobe Hooper",
+    "genres": [
+      "Terror",
+      "Suspenso"
+    ],
+    "imdbId": "tt0084516",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "JoBeth Williams",
+      "Craig T. Nelson",
+      "Heather O'Rourke"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-298",
+    "title": "Los cazafantasmas",
+    "year": 1984,
+    "director": "Ivan Reitman",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Aventura"
+    ],
+    "imdbId": "tt0087332",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Bill Murray",
+      "Dan Aykroyd",
+      "Sigourney Weaver",
+      "Harold Ramis"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-299",
+    "title": "Duro de matar",
+    "year": 1988,
+    "director": "John McTiernan",
+    "genres": [
+      "Acción",
+      "Thriller"
+    ],
+    "imdbId": "tt0095016",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Bruce Willis",
+      "Alan Rickman",
+      "Bonnie Bedelia"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-300",
+    "title": "El extraño mundo de Jack",
+    "year": 1993,
+    "director": "Henry Selick",
+    "genres": [
+      "Animación",
+      "Fantasía",
+      "Musical"
+    ],
+    "imdbId": "tt0107688",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Danny Elfman",
+      "Chris Sarandon",
+      "Catherine O'Hara"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-301",
+    "title": "¿Conoces a Joe Black?",
+    "year": 1998,
+    "director": "Martin Brest",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "imdbId": "tt0119643",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Brad Pitt",
+      "Anthony Hopkins",
+      "Claire Forlani"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-302",
+    "title": "Corazón valiente",
+    "year": 1995,
+    "director": "Mel Gibson",
+    "genres": [
+      "Biografía",
+      "Drama",
+      "Historia"
+    ],
+    "imdbId": "tt0112573",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Mel Gibson",
+      "Sophie Marceau",
+      "Patrick McGoohan"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-303",
+    "title": "Doce monos",
+    "year": 1995,
+    "director": "Terry Gilliam",
+    "genres": [
+      "Ciencia ficción",
+      "Misterio",
+      "Thriller"
+    ],
+    "imdbId": "tt0114746",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Bruce Willis",
+      "Madeleine Stowe",
+      "Brad Pitt"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-304",
+    "title": "Trainspotting",
+    "year": 1996,
+    "director": "Danny Boyle",
+    "genres": [
+      "Drama",
+      "Crimen"
+    ],
+    "imdbId": "tt0117951",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Ewan McGregor",
+      "Ewen Bremner",
+      "Jonny Lee Miller",
+      "Robert Carlyle"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-305",
+    "title": "Capitán de mar y guerra",
+    "year": 2003,
+    "director": "Peter Weir",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama"
+    ],
+    "imdbId": "tt0311113",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Russell Crowe",
+      "Paul Bettany",
+      "Billy Boyd"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-306",
+    "title": "La vida es bella",
+    "year": 1997,
+    "director": "Roberto Benigni",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance"
+    ],
+    "imdbId": "tt0118799",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Roberto Benigni",
+      "Nicoletta Braschi",
+      "Giorgio Cantarini"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-307",
+    "title": "Belleza americana",
+    "year": 1999,
+    "director": "Sam Mendes",
+    "genres": [
+      "Drama"
+    ],
+    "imdbId": "tt0169547",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Kevin Spacey",
+      "Annette Bening",
+      "Thora Birch"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-308",
+    "title": "Casi famosos",
+    "year": 2000,
+    "director": "Cameron Crowe",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Drama"
+    ],
+    "imdbId": "tt0181875",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Billy Crudup",
+      "Frances McDormand",
+      "Kate Hudson",
+      "Patrick Fugit"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-309",
+    "title": "Juno",
+    "year": 2007,
+    "director": "Jason Reitman",
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "imdbId": "tt0467406",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Elliot Page",
+      "Michael Cera",
+      "Jennifer Garner",
+      "Jason Bateman"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-310",
+    "title": "Quisiera ser millonario",
+    "year": 2008,
+    "director": "Danny Boyle",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Romance"
+    ],
+    "imdbId": "tt1010048",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Dev Patel",
+      "Freida Pinto",
+      "Anil Kapoor"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-311",
+    "title": "Perfume: la historia de un asesino",
+    "year": 2006,
+    "director": "Tom Tykwer",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Fantasía"
+    ],
+    "imdbId": "tt0396171",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Ben Whishaw",
+      "Dustin Hoffman",
+      "Alan Rickman"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-312",
+    "title": "Looper: Asesinos del Futuro",
+    "year": 2012,
+    "director": "Rian Johnson",
+    "genres": [
+      "Acción",
+      "Ciencia ficción",
+      "Drama"
+    ],
+    "imdbId": "tt1276104",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Joseph Gordon-Levitt",
+      "Bruce Willis",
+      "Emily Blunt"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-313",
+    "title": "Trece Fantasmas",
+    "year": 2001,
+    "director": "Steve Beck",
+    "genres": [
+      "Terror",
+      "Fantasía"
+    ],
+    "imdbId": "tt0245674",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Tony Shalhoub",
+      "Embeth Davidtz",
+      "Matthew Lillard",
+      "Shannon Elizabeth"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-314",
+    "title": "Ella",
+    "year": 2013,
+    "director": "Spike Jonze",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "imdbId": "tt1798709",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Joaquin Phoenix",
+      "Amy Adams",
+      "Scarlett Johansson"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-315",
+    "title": "1917",
+    "year": 2019,
+    "director": "Sam Mendes",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Bélica"
+    ],
+    "imdbId": "tt8579674",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "George MacKay",
+      "Dean-Charles Chapman",
+      "Mark Strong"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-316",
+    "title": "Joker",
+    "year": 2019,
+    "director": "Todd Phillips",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt7286456",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Joaquin Phoenix",
+      "Robert De Niro",
+      "Zazie Beetz"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-317",
+    "title": "Otra ronda",
+    "year": 2020,
+    "director": "Thomas Vinterberg",
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "imdbId": "tt10288566",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Mads Mikkelsen",
+      "Thomas Bo Larsen",
+      "Magnus Millang"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-318",
+    "title": "El poder del perro",
+    "year": 2021,
+    "director": "Jane Campion",
+    "genres": [
+      "Drama",
+      "Western"
+    ],
+    "imdbId": "tt10293406",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Benedict Cumberbatch",
+      "Kirsten Dunst",
+      "Jesse Plemons",
+      "Kodi Smit-McPhee"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-319",
+    "title": "Todo en todas partes al mismo tiempo",
+    "year": 2022,
+    "director": "Daniel Kwan y Daniel Scheinert",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Ciencia ficción"
+    ],
+    "imdbId": "tt6710474",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Michelle Yeoh",
+      "Stephanie Hsu",
+      "Ke Huy Quan",
+      "Jamie Lee Curtis"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-320",
+    "title": "Top Gun",
+    "year": 1986,
+    "director": "Tony Scott",
+    "genres": [
+      "Acción",
+      "Drama"
+    ],
+    "imdbId": "tt0092099",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Tom Cruise",
+      "Tim Robbins",
+      "Kelly McGillis",
+      "Val Kilmer"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-321",
+    "title": "Sin novedad en el frente",
+    "year": 2022,
+    "director": "Edward Berger",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Bélica"
+    ],
+    "imdbId": "tt10161504",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Felix Kammerer",
+      "Albrecht Schuch",
+      "Aaron Hilmer"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-322",
+    "title": "La sociedad de la nieve",
+    "year": 2023,
+    "director": "J.A. Bayona",
+    "genres": [
+      "Aventura",
+      "Drama",
+      "Historia"
+    ],
+    "imdbId": "tt16277242",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Enzo Vogrincic",
+      "Agustín Pardella",
+      "Matías Recalt"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-323",
+    "title": "Michael",
+    "year": 2026,
+    "director": "Antoine Fuqua",
+    "genres": [
+      "Biografía",
+      "Drama",
+      "Musical"
+    ],
+    "imdbId": "tt11378946",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Jaafar Jackson",
+      "Colman Domingo",
+      "Nia Long",
+      "Miles Teller"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-324",
+    "title": "El diablo viste a la moda",
+    "year": 2006,
+    "director": "David Frankel",
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "imdbId": "tt0458352",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Meryl Streep",
+      "Anne Hathaway",
+      "Emily Blunt",
+      "Stanley Tucci"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-325",
+    "title": "Al diablo con el diablo",
+    "year": 2000,
+    "director": "Harold Ramis",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance"
+    ],
+    "imdbId": "tt0230030",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Brendan Fraser",
+      "Elizabeth Hurley",
+      "Frances O'Connor"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-326",
+    "title": "Shanghai Noon",
+    "year": 2000,
+    "director": "Tom Dey",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Western"
+    ],
+    "imdbId": "tt0184894",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Jackie Chan",
+      "Owen Wilson",
+      "Lucy Liu"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-327",
+    "title": "Una pareja explosiva",
+    "year": 1998,
+    "director": "Brett Ratner",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Crimen"
+    ],
+    "imdbId": "tt0120812",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Jackie Chan",
+      "Chris Tucker",
+      "Tom Wilkinson"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-328",
+    "title": "Zoolander",
+    "year": 2001,
+    "director": "Ben Stiller",
+    "genres": [
+      "Comedia"
+    ],
+    "imdbId": "tt0196229",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Ben Stiller",
+      "Owen Wilson",
+      "Christine Taylor",
+      "Will Ferrell"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-329",
+    "title": "El reportero: la leyenda de Ron Burgundy",
+    "year": 2004,
+    "director": "Adam McKay",
+    "genres": [
+      "Comedia"
+    ],
+    "imdbId": "tt0357413",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Will Ferrell",
+      "Christina Applegate",
+      "Paul Rudd",
+      "Steve Carell"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-330",
+    "title": "Una guerra de película",
+    "year": 2008,
+    "director": "Ben Stiller",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Bélica"
+    ],
+    "imdbId": "tt0942385",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Ben Stiller",
+      "Jack Black",
+      "Robert Downey Jr."
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-331",
+    "title": "Click: Perdiendo el control",
+    "year": 2006,
+    "director": "Frank Coraci",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Fantasía"
+    ],
+    "imdbId": "tt0389860",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Adam Sandler",
+      "Kate Beckinsale",
+      "Christopher Walken"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-332",
+    "title": "La invención de Hugo Cabret",
+    "year": 2011,
+    "director": "Martin Scorsese",
+    "genres": [
+      "Aventura",
+      "Drama",
+      "Familia"
+    ],
+    "imdbId": "tt0970179",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Asa Butterfield",
+      "Chloë Grace Moretz",
+      "Ben Kingsley",
+      "Sacha Baron Cohen"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-333",
+    "title": "Lucky Number Slevin",
+    "year": 2006,
+    "director": "Paul McGuigan",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt0425210",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Josh Hartnett",
+      "Bruce Willis",
+      "Lucy Liu",
+      "Morgan Freeman",
+      "Ben Kingsley"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-334",
+    "title": "El método",
+    "year": 2005,
+    "director": "Marcelo Piñeyro",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt0427582",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Eduardo Noriega",
+      "Najwa Nimri",
+      "Eduard Fernández",
+      "Pablo Echarri",
+      "Ernesto Alterio"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-335",
+    "title": "Las viudas de los jueves",
+    "year": 2009,
+    "director": "Marcelo Piñeyro",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Misterio"
+    ],
+    "imdbId": "tt1371630",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Leonardo Sbaraglia",
+      "Pablo Echarri",
+      "Ernesto Alterio",
+      "Gabriela Toscano"
+    ],
+    "poster": "",
+    "featured": false
+  },
+  {
+    "id": "fc-336",
+    "title": "4x4",
+    "year": 2019,
+    "director": "Mariano Cohn",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt8561690",
+    "imdbRating": null,
+    "imdbVotes": null,
+    "cast": [
+      "Peter Lanzani",
+      "Dady Brieva",
+      "Luis Brandoni"
+    ],
+    "poster": "",
+    "featured": false
   }
 ]
